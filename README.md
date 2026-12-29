@@ -13,6 +13,20 @@
 |---|---|---|
 | ![浅色首页](docs/screenshots/lite-light.png) | ![深色首页](docs/screenshots/lite-dark.png) | ![深色设置](docs/screenshots/lite-dark-settings.png) |
 
+## 下载安装
+
+安装包在 [Releases](https://github.com/ranhou2/takegai-fastcode/releases/latest) 页面提供（同时附带 GitHub 自动生成的源码压缩包）：
+
+| 档位 | 安装包 | 大小 |
+|---|---|---|
+| 专业版 | [takegai-pro-v3.7.11.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.7.11/takegai-pro-v3.7.11.apk) | 23.1MB |
+| 标准版 | [takegai-standard-v3.7.11.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.7.11/takegai-standard-v3.7.11.apk) | 23.1MB |
+| 精简版 | [takegai-lite-v3.7.11.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.7.11/takegai-lite-v3.7.11.apk) | 2.6MB |
+
+- 支持 Android 6.0+（arm64）；三档包名不同，可同时安装
+- 与旧版本同签名，可直接覆盖安装
+- 本仓库源码中的个人链接 / 赞赏码为占位符；Releases 中的安装包是正式构建
+
 ## 三个档位
 
 | 档位 | 包名 | 功能 |
