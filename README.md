@@ -150,6 +150,16 @@ Windows 下可直接双击 `build.bat`（需先设置 `JAVA_HOME`），或复制
 - `sms-hook` 与主 App 之间通过广播传递短信内容，目前用固定字符串 token 校验（无系统签名权限约束），任何本机应用都可伪造该广播；如对安全性要求高，建议改为自定义 signature 级权限或本地加密校验。
 - `Shizuku` 提权能力仅专业版包含，使用时需用户自行在 Shizuku 中授权。
 
+## 赞赏支持
+
+如果这个工具刚好帮到了你，可以请作者喝杯水（完全自愿，不影响任何功能）。
+
+<p>
+  <img src="docs/reward/wechat.png" alt="微信赞赏码" width="220">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/reward/alipay.jpg" alt="支付宝赞赏码" width="220">
+</p>
+
 ## 开源致谢
 
 - Tesseract OCR（Apache-2.0，经 tesseract4android 接入，内含 Leptonica BSD 2-Clause）
