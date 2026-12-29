@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  精简版没有读屏取码、短信、驿站地址簿、桌面组件这四页。
+
+  这个文件覆盖 src/full/res/layout 里的同名整块，安装包里就只剩这 0dp 的一块：
+  页面容器、设置行、分隔线、文案都不存在，不是运行时 setVisibility(GONE)。
+-->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="0dp" />

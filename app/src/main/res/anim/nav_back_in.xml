@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  返回：下面那页从 -6% 回到原位，和 nav_out 正好反向。
+  时间比进入短一点，返回的心理预期是「快一点退回去」。
+
+  由 tools/gen_tokens.py 生成，时长来自 m3_tokens.json 的 appMotion，不要手改。
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/m3_emphasized_in">
+    <translate
+        android:duration="250"
+        android:fromXDelta="-6%p"
+        android:toXDelta="0" />
+</set>

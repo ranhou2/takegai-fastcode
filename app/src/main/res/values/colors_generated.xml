@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  由 tools/gen_tokens.py 从 tools/m3_tokens.json 生成，不要手改。
+  角色顺序 = M3.java 常量顺序 = Tokens.java 数组下标。
+-->
+<resources>
+
+    <!-- 浅色 -->
+    <color name="m3_primary">#1E88FF</color>
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_primary_container">#E4F1FE</color>
+    <color name="m3_on_primary_container">#0B4292</color>
+    <color name="m3_secondary">#4F5D78</color>
+    <color name="m3_on_secondary">#FFFFFF</color>
+    <color name="m3_secondary_container">#F1F3F9</color>
+    <color name="m3_on_secondary_container">#3D4356</color>
+    <color name="m3_surface">#EFF1F8</color>
+    <color name="m3_surface_lowest">#FFFFFF</color>
+    <color name="m3_surface_low">#FFFFFF</color>
+    <color name="m3_surface_container">#E8EBF4</color>
+    <color name="m3_surface_high">#E1E5F0</color>
+    <color name="m3_surface_highest">#D9DEE9</color>
+    <color name="m3_on_surface">#171A24</color>
+    <color name="m3_on_surface_variant">#8A90A0</color>
+    <color name="m3_outline">#9AA0B0</color>
+    <color name="m3_outline_variant">#E3E6EF</color>
+    <color name="m3_error">#BA1A1A</color>
+    <color name="m3_inverse_surface">#2A3240</color>
+    <color name="m3_inverse_on_surface">#F2F4F8</color>
+    <color name="m3_inverse_primary">#AEC6FF</color>
+    <color name="m3_surface_dim">#DCE1EC</color>
+    <color name="m3_surface_bright">#FFFFFF</color>
+    <color name="m3_on_error">#FFFFFF</color>
+    <color name="m3_error_container">#FFDAD6</color>
+    <color name="m3_on_error_container">#410002</color>
+    <color name="m3_scrim">#66000000</color>
+    <color name="m3_ripple">#1F1E88FF</color>
+
+    <!-- 深色 -->
+    <color name="m3d_primary">#AEC6FF</color>
+    <color name="m3d_on_primary">#0B2C63</color>
+    <color name="m3d_primary_container">#2A4C7E</color>
+    <color name="m3d_on_primary_container">#DCE7FF</color>
+    <color name="m3d_secondary">#B9C4DA</color>
+    <color name="m3d_on_secondary">#1E2A40</color>
+    <color name="m3d_secondary_container">#2A3346</color>
+    <color name="m3d_on_secondary_container">#DCE3F2</color>
+    <color name="m3d_surface">#0E1117</color>
+    <color name="m3d_surface_lowest">#0A0D12</color>
+    <color name="m3d_surface_low">#161B23</color>
+    <color name="m3d_surface_container">#1C222C</color>
+    <color name="m3d_surface_high">#232A36</color>
+    <color name="m3d_surface_highest">#2A3240</color>
+    <color name="m3d_on_surface">#E6EAF2</color>
+    <color name="m3d_on_surface_variant">#A8B0C0</color>
+    <color name="m3d_outline">#8A93A5</color>
+    <color name="m3d_outline_variant">#2A3140</color>
+    <color name="m3d_error">#FFB4AB</color>
+    <color name="m3d_inverse_surface">#E6EAF2</color>
+    <color name="m3d_inverse_on_surface">#2A3240</color>
+    <color name="m3d_inverse_primary">#2F6FE4</color>
+    <color name="m3d_surface_dim">#0E1117</color>
+    <color name="m3d_surface_bright">#2A3240</color>
+    <color name="m3d_on_error">#690005</color>
+    <color name="m3d_error_container">#93000A</color>
+    <color name="m3d_on_error_container">#FFDAD6</color>
+    <color name="m3d_scrim">#66000000</color>
+    <color name="m3d_ripple">#24FFFFFF</color>
+</resources>

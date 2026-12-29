@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 搜索框：M3 search bar，surface-container + 胶囊形 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/m3_surface_container" />
+    <corners android:radius="@dimen/radius_pillLarge" />
+</shape>

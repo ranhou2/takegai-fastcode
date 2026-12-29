@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "TakegaiFastCode"
+include ':app'
+// LSPosed 辅助模块：hook 短信入库点，把新短信转发给主 App。
+// xposed-stub 只是编译期的 API 桩，运行期由 LSPosed 提供真实实现。
+include ':xposed-stub'
+include ':sms-hook'
+// 两个独立的小应用：点桌面图标直接跳身份码，不进入任何界面
+include ':jump-taobao'
+include ':jump-pdd'
+include ':jump-jd'

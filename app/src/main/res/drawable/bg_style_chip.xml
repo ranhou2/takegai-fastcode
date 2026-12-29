@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 界面风格小胶囊：M3 surface-container，无描边（选中态由代码切到 primary-container） -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/m3_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_card" />
+            <solid android:color="@color/m3_surface_container" />
+        </shape>
+    </item>
+</ripple>

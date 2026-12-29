@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 数据与备份：明文 JSON 导出 / 加密备份 / 从文件恢复 / 撤销上次恢复。
+     所有操作都走系统文件选择器，文件只落在用户自己选的位置，不上传。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="16dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="primary"
+            android:text="@string/backup_page_title"
+            android:textColor="@color/m3_on_surface"
+            android:textSize="@dimen/ts_title"
+            android:lineHeight="@dimen/ts_line_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:tag="secondary"
+            android:text="@string/backup_page_sub"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="@dimen/ts_footnote"
+            android:lineHeight="@dimen/ts_line_footnote" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btn_backup_export_json"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_paper_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:tag="accent"
+        android:text="@string/backup_export_json"
+        android:textColor="@color/m3_primary"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btn_backup_export_encrypted"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_paper_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:tag="accent"
+        android:text="@string/backup_export_encrypted"
+        android:textColor="@color/m3_primary"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btn_backup_restore"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_paper_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:tag="accent"
+        android:text="@string/backup_restore"
+        android:textColor="@color/m3_primary"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btn_backup_snapshot"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_paper_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:tag="accent"
+        android:text="@string/backup_restore_snapshot"
+        android:textColor="@color/m3_primary"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_backup_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:tag="secondary"
+        android:text="@string/backup_state_empty"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_footnote"
+        android:lineHeight="@dimen/ts_line_footnote" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:tag="secondary"
+        android:text="@string/backup_page_hint"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_label"
+        android:lineHeight="@dimen/ts_line_label" />
+</LinearLayout>

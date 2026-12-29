@@ -1,0 +1,181 @@
+// 主应用：OCR 用 Tesseract（找行）+ ONNX Runtime（PP-OCR 识别头）；
+// 液态玻璃底栏用 Compose + io.github.kyant0:backdrop（琉璃匣同款）。
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'com.takegai.fastcode'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'com.takegai.fastcode'
+        minSdk 23          // Android 6.0（Compose 1.12 的最低要求）
+        targetSdk 34       // Android 14
+        // 三档共用同一套代码与同一版本号：versionCode 只跟发版次数走，
+        // 档位差异由 productFlavors + FlavorConfig 控制，不各涨各的。
+        versionCode 377
+        versionName '3.7.11'
+    }
+
+    // 档位判断要读 BuildConfig.FLAVOR；AGP 8 默认关掉了 buildConfig，这里显式打开
+    buildFeatures {
+        buildConfig true
+        compose true
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+
+    /**
+     * 三个功能档位，共用同一套 java/res，差异只在：
+     *   1. applicationId（三个不同，才能同时装在一台手机上）
+     *   2. src/<档位>/res/values/flavor.xml 里的 app_name / flavor_tier 文案
+     *   3. 运行时用 FlavorConfig 的开关裁剪首页与设置项
+     *
+     * applicationId 只用小写字母和点，不含中文与「-」。
+     * pro 沿用原包名，老用户从 3.2.0 可以直接覆盖升级；
+     * lite / standard 是新增包名，首次安装。
+     */
+    flavorDimensions 'tier'
+    productFlavors {
+        lite {
+            dimension 'tier'
+            applicationId 'com.takegai.fastcode.lite'
+        }
+        standard {
+            dimension 'tier'
+            applicationId 'com.takegai.fastcode.standard'
+        }
+        pro {
+            dimension 'tier'
+            applicationId 'com.takegai.fastcode'
+        }
+    }
+
+    /**
+     * 功能代码按档位分源集，而不是只在运行时藏起来。
+     *
+     * <p>src/main 是三个档位共用的壳（首页骨架、设置页框架、换肤、入口跳转）。
+     * src/full 是「取件码 + 识别屏幕 + 短信 + 桌面取件码组件」的全部实现，
+     * 只有 standard / pro 编译它；lite 的源集里没有这些文件，所以它们的
+     * .class 根本不会进 lite 的 classes.dex——不是 setVisibility(GONE) 那种藏。</p>
+     *
+     * <p>两侧的接线口是 {@code HomeFeature} / {@code SettingsFeature} 两个抽象类：
+     * 声明在 main，full 与 lite 各给一份实现（full 是完整功能，lite 是空实现）。
+     * 这样 MainActivity / SettingsPanel 只认抽象，永远不需要 import 具体实现。</p>
+     */
+    sourceSets {
+        standard {
+            java.srcDirs += 'src/full/java'
+            // 标准版只有无障碍：shell 实现（Shizuku / Root / screencap / uiautomator）
+            // 根本不进编译单元，由 src/standard/java 的兼容层提供同签名空实现
+            java.srcDirs += 'src/standard/java'
+            res.srcDirs += 'src/full/res'
+            assets.srcDirs += 'src/full/assets'
+            jniLibs.srcDirs += 'src/full/jniLibs'
+        }
+        pro {
+            java.srcDirs += 'src/full/java'
+            java.srcDirs += 'src/shell/java'
+            res.srcDirs += 'src/full/res'
+            assets.srcDirs += 'src/full/assets'
+            jniLibs.srcDirs += 'src/full/jniLibs'
+        }
+    }
+
+    // 发布签名：在项目根目录放一份 keystore.properties（已在 .gitignore 里），
+    // 写 storeFile / storePassword / keyAlias / keyPassword 四项即可；
+    // 没有配置时退回本机 debug 签名，方便直接编译体验（正式发布请换成自己的 keystore）。
+    def keystorePropsFile = rootProject.file('keystore.properties')
+    def hasReleaseKeystore = keystorePropsFile.exists()
+    def keystoreProps = new Properties()
+    if (hasReleaseKeystore) {
+        keystorePropsFile.withInputStream { keystoreProps.load(it) }
+    }
+    signingConfigs {
+        takegai {
+            if (hasReleaseKeystore) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig hasReleaseKeystore ? signingConfigs.takegai : signingConfigs.debug
+        }
+        release {
+            // 交付给用户的是 release：debuggable=false，Android 15+ 才不会弹
+            // 「可调试应用 / 16KB 对齐」那个吓人的系统对话框。
+            signingConfig hasReleaseKeystore ? signingConfigs.takegai : signingConfigs.debug
+            // 开 R8：只裁掉没被引用的代码/成员，不裁资源（Widget 用
+            // getIdentifier 动态找资源名，shrinkResources 有误删风险）。
+            // 反射入口已在 proguard-rules.pro 里显式 keep。
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // OCR 的 native 库只带 arm64：Tesseract jar 本来就只有 arm64，
+            // ONNX Runtime 默认把 x86/x86_64/armv7 都塞进来，白多 20MB。
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+    }
+
+    // native 库压缩进 APK（安装时解压到 lib 目录）：下载体积少 10MB 左右，
+    // 代价是安装时多一步解压、装机后磁盘占用略增。
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 产物按档位放在 build/outputs/apk/<档位>/release/ 下，
+    // 交付时的中文名由打包脚本重命名（AGP 9 移除了旧 Variant API，不再在 gradle 里改名）
+
+}
+
+// Kotlin 编译目标与 Java 17 对齐（Kotlin 2.4 默认是 21）
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    // 液态玻璃底栏（琉璃匣同款）：backdrop 光学库 + 形状库 + Compose
+    implementation 'io.github.kyant0:backdrop:2.0.1'
+    implementation 'io.github.kyant0:shapes:1.2.1'
+    implementation 'org.jetbrains.compose.foundation:foundation:1.12.0'
+    implementation 'org.jetbrains.compose.ui:ui:1.12.0'
+    implementation 'org.jetbrains.compose.ui:ui-graphics:1.12.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+
+    // 精简版的整套界面直接用 mochi-compose 库（Compose + 动画 + 图标），不再用手写 View 仿制品
+    liteImplementation 'io.github.feice11:mochi-compose:0.5.10'
+    liteImplementation 'io.github.feice11:mochi-icons:0.5.10'
+    liteImplementation 'androidx.activity:activity-compose:1.10.1'
+
+    // OCR（Tesseract）与 Shizuku 的 jar 只给有「取件码 / 识屏」的档位。
+    // 精简版连这两个 jar 都不进包——它们占的体积比整个入口界面还大，
+    // 而精简版一行相关代码都没有，没有理由背这个重量。
+    standardImplementation files('../libs/tesseract4android.jar')
+    proImplementation files('../libs/tesseract4android.jar')
+    proImplementation files('../libs/shizuku-api.jar')
+    // PP-OCRv4 的识别模型：Tesseract 负责找行，它负责把行里的字/数字读准。
+    // 只给带识屏的两档，精简版不背这 10MB 模型和推理库。
+    standardImplementation 'com.microsoft.onnxruntime:onnxruntime-android:1.17.0'
+    proImplementation 'com.microsoft.onnxruntime:onnxruntime-android:1.17.0'
+}

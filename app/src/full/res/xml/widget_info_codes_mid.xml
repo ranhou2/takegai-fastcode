@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  横版取件码组件：4×2，最多四条待取码，副标题与码值排在同一行。
+  4 格 = 70*4-30 = 250dp，高度按 2 格取 110dp。
+  updatePeriodMillis=0：不做定时刷新，只在添加 / 数据变化时由应用主动重画。
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_desc_codes_mid"
+    android:initialLayout="@layout/widget_codes_mid"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="none"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

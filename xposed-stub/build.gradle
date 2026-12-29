@@ -1,0 +1,11 @@
+// 仅编译期使用的 Xposed API 桩：让模块在完全离线的环境里也能编译。
+// 运行期由 LSPosed 注入真正的 de.robv.android.xposed.* 类，
+// 这个模块只声明 compileOnly 依赖，绝不会被打进模块 APK。
+plugins {
+    id 'java'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设置页里只有标准版 / 专业版才有的四页：读屏取码、短信两页、驿站地址簿、桌面组件。
+
+  整块从 activity_settings.xml 抽出来单独成文件，是为了按档位裁剪：
+  精简版的 src/lite/res/layout/inc_settings_feature_pages.xml 是一个 0dp 空 View，
+  于是这些页面（以及它们 include 的 inc_settings_mode / sms_days / sms_interval /
+  address / widget）在精简版安装包里根本不存在。
+
+  这几页的顺序无所谓——SettingsPanel.showPage 是按 id 找容器的，不看位置。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+        <com.takegai.fastcode.widget.FlatLinearLayout
+            android:id="@+id/page_widget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <include layout="@layout/inc_settings_widget" />
+        </com.takegai.fastcode.widget.FlatLinearLayout>
+
+        <com.takegai.fastcode.widget.FlatLinearLayout
+            android:id="@+id/page_screen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <include layout="@layout/inc_settings_mode" />
+        </com.takegai.fastcode.widget.FlatLinearLayout>
+
+        <com.takegai.fastcode.widget.FlatLinearLayout
+            android:id="@+id/page_sms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <include layout="@layout/inc_settings_sms" />
+        </com.takegai.fastcode.widget.FlatLinearLayout>
+
+        <com.takegai.fastcode.widget.FlatLinearLayout
+            android:id="@+id/page_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <include layout="@layout/inc_settings_address" />
+        </com.takegai.fastcode.widget.FlatLinearLayout>
+
+        <com.takegai.fastcode.widget.FlatLinearLayout
+            android:id="@+id/page_backup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <include layout="@layout/inc_settings_backup" />
+        </com.takegai.fastcode.widget.FlatLinearLayout>
+</LinearLayout>

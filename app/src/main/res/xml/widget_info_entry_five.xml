@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  5×1 跳转组件元信息：五格宽一格高，五个入口一排，适合 5 列桌面。
+  5 格 = 70*5-30 = 320dp，高度按 1 格取 40dp。
+  updatePeriodMillis=0：不做任何定时刷新，零后台唤醒。
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_desc_entry_five"
+    android:initialLayout="@layout/widget_entry_five"
+    android:minWidth="320dp"
+    android:minHeight="40dp"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="none"
+    android:targetCellWidth="5"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

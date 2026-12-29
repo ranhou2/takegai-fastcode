@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  弹窗出现：从 94% 放大到 100%，同时淡入。
+
+  缩放中心放在窗口正中（50%/50%），不是底部——这个应用里的弹窗是居中的卡片，
+  从中心长出来最自然；从底部弹会让人以为还有一层抽屉要滑。
+
+  由 tools/gen_tokens.py 生成，时长来自 m3_tokens.json 的 appMotion，不要手改。
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/m3_emphasized_in"
+    android:shareInterpolator="true">
+    <scale
+        android:duration="200"
+        android:fromXScale="0.94"
+        android:fromYScale="0.94"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="1"
+        android:toYScale="1" />
+    <alpha
+        android:duration="160"
+        android:fromAlpha="0"
+        android:toAlpha="1" />
+</set>

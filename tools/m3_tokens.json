@@ -1,0 +1,630 @@
+{
+  "meta": {
+    "name": "takegai-fastsms",
+    "version": "1.0.0",
+    "seed": "#2F6FE4",
+    "spec": "Material 3 (m3.material.io) system tokens, roles per scheme",
+    "note": "roles 是运行时唯一真值；palettes 是供未来扩展的参考色调板（由 anchors 插值生成）"
+  },
+  "palettes": {
+    "primary": [
+      [
+        10,
+        "#0B2C63"
+      ],
+      [
+        30,
+        "#1E3A6B"
+      ],
+      [
+        40,
+        "#1E88FF"
+      ],
+      [
+        80,
+        "#AEC6FF"
+      ],
+      [
+        90,
+        "#DCE7FF"
+      ]
+    ],
+    "secondary": [
+      [
+        20,
+        "#1E2A40"
+      ],
+      [
+        30,
+        "#2A3346"
+      ],
+      [
+        40,
+        "#4F5D78"
+      ],
+      [
+        80,
+        "#B9C4DA"
+      ],
+      [
+        90,
+        "#E7ECF7"
+      ]
+    ],
+    "neutral": [
+      [
+        6,
+        "#0E1117"
+      ],
+      [
+        12,
+        "#1C222C"
+      ],
+      [
+        22,
+        "#2A3240"
+      ],
+      [
+        40,
+        "#5B6478"
+      ],
+      [
+        90,
+        "#DBE1EC"
+      ],
+      [
+        92,
+        "#E2E7F1"
+      ],
+      [
+        94,
+        "#EAEEF6"
+      ],
+      [
+        98,
+        "#F2F4F8"
+      ]
+    ],
+    "neutralVariant": [
+      [
+        20,
+        "#2A3140"
+      ],
+      [
+        30,
+        "#5B6478"
+      ],
+      [
+        50,
+        "#79839A"
+      ],
+      [
+        60,
+        "#8A93A5"
+      ],
+      [
+        80,
+        "#A8B0C0"
+      ]
+    ],
+    "error": [
+      [
+        20,
+        "#690005"
+      ],
+      [
+        40,
+        "#BA1A1A"
+      ],
+      [
+        80,
+        "#FFB4AB"
+      ],
+      [
+        90,
+        "#FFDAD6"
+      ]
+    ]
+  },
+  "schemes": {
+    "light": {
+      "primary": "#1E88FF",
+      "onPrimary": "#FFFFFF",
+      "primaryContainer": "#E4F1FE",
+      "onPrimaryContainer": "#0B4292",
+      "secondary": "#4F5D78",
+      "onSecondary": "#FFFFFF",
+      "secondaryContainer": "#F1F3F9",
+      "onSecondaryContainer": "#3D4356",
+      "surface": "#EFF1F8",
+      "surfaceLowest": "#FFFFFF",
+      "surfaceLow": "#FFFFFF",
+      "surfaceContainer": "#E8EBF4",
+      "surfaceHigh": "#E1E5F0",
+      "surfaceHighest": "#D9DEE9",
+      "onSurface": "#171A24",
+      "onSurfaceVariant": "#8A90A0",
+      "outline": "#9AA0B0",
+      "outlineVariant": "#E3E6EF",
+      "error": "#BA1A1A",
+      "inverseSurface": "#2A3240",
+      "inverseOnSurface": "#F2F4F8",
+      "inversePrimary": "#AEC6FF",
+      "surfaceDim": "#DCE1EC",
+      "surfaceBright": "#FFFFFF",
+      "onError": "#FFFFFF",
+      "errorContainer": "#FFDAD6",
+      "onErrorContainer": "#410002",
+      "scrim": "#66000000",
+      "ripple": "#1F1E88FF"
+    },
+    "dark": {
+      "primary": "#AEC6FF",
+      "onPrimary": "#0B2C63",
+      "primaryContainer": "#2A4C7E",
+      "onPrimaryContainer": "#DCE7FF",
+      "secondary": "#B9C4DA",
+      "onSecondary": "#1E2A40",
+      "secondaryContainer": "#2A3346",
+      "onSecondaryContainer": "#DCE3F2",
+      "surface": "#0E1117",
+      "surfaceLowest": "#0A0D12",
+      "surfaceLow": "#161B23",
+      "surfaceContainer": "#1C222C",
+      "surfaceHigh": "#232A36",
+      "surfaceHighest": "#2A3240",
+      "onSurface": "#E6EAF2",
+      "onSurfaceVariant": "#A8B0C0",
+      "outline": "#8A93A5",
+      "outlineVariant": "#2A3140",
+      "error": "#FFB4AB",
+      "inverseSurface": "#E6EAF2",
+      "inverseOnSurface": "#2A3240",
+      "inversePrimary": "#2F6FE4",
+      "surfaceDim": "#0E1117",
+      "surfaceBright": "#2A3240",
+      "onError": "#690005",
+      "errorContainer": "#93000A",
+      "onErrorContainer": "#FFDAD6",
+      "scrim": "#66000000",
+      "ripple": "#24FFFFFF"
+    }
+  },
+  "shape": {
+    "extraSmall": 4,
+    "small": 8,
+    "medium": 12,
+    "large": 16,
+    "extraLarge": 28,
+    "full": 999
+  },
+  "appShape": {
+    "bar": {
+      "dp": 2,
+      "use": "标题/分组前的细竖条，近乎方角"
+    },
+    "field": {
+      "dp": 3,
+      "use": "SeekBar 轨道：4dp 高收成半圆"
+    },
+    "tag": {
+      "dp": 7,
+      "use": "地址小标签，比 small(8) 低半档"
+    },
+    "rowTint": {
+      "dp": 14,
+      "use": "整行选中底色，比 large(16) 略收一档"
+    },
+    "cardCompact": {
+      "dp": 22,
+      "use": "设备卡 / 玻璃卡，比标准卡片紧凑一档"
+    },
+    "card": {
+      "dp": 24,
+      "use": "标准卡片 / 动作软底 / 风格 chip，官方 16 与 28 之间的折中"
+    },
+    "pill": {
+      "dp": 24,
+      "use": "设置胶囊 / 分段外框 / 浮层背景"
+    },
+    "pillLarge": {
+      "dp": 26,
+      "use": "搜索框 / 主操作按钮，胶囊的大号档"
+    }
+  },
+  "mochiPress": {
+    "note": "按钮按压手感：数值取自 mochi-compose 0.3.0 的 MochiButtonDefaults / MochiGlowDefaults，原生 View 复刻",
+    "pressScale": 1.08,
+    "followDp": 4,
+    "maxGrowDp": 6,
+    "cancelSlopDp": 48,
+    "stretch": 0.6,
+    "holdResponse": 0.22,
+    "holdDamping": 0.62,
+    "releaseResponse": 0.38,
+    "releaseDamping": 0.62,
+    "glowResponse": 0.32,
+    "glowDamping": 0.78,
+    "glowAlphaLight": 0.3,
+    "glowAlphaDark": 0.22,
+    "glowMinDp": 40,
+    "glowMaxDp": 160,
+    "glowShort": 1.2,
+    "glowLong": 0.15,
+    "glowBody": 0.85,
+    "glowDecay": 1.6,
+    "glassHoldResponse": 0.262,
+    "glassHoldDamping": 0.625,
+    "glassReleaseResponse": 0.4,
+    "glassReleaseDamping": 0.375,
+    "glassLiftDp": 16,
+    "glassLiftFarDp": 4,
+    "glassLiftNearLongDp": 120,
+    "glassLiftFarLongDp": 160
+  },
+  "mochiSlider": {
+    "note": "滑块手感：取自 mochi-compose 0.3.0 的 MochiSliderDefaults，原生 View 复刻",
+    "heightDp": 44,
+    "trackDp": 6,
+    "trackPressScale": 1.35,
+    "thumbWidthDp": 38,
+    "thumbHeightDp": 24,
+    "thumbPressScaleX": 1.2,
+    "thumbPressScaleY": 1.25,
+    "thumbInsetDp": 2,
+    "maxStretchDp": 10,
+    "detentPull": 0.025,
+    "gel": 0.6,
+    "tickDp": 2,
+    "tickAlpha": 0.5
+  },
+  "mochiSwitch": {
+    "note": "开关手感：取自 mochi-compose 0.3.0 的 MochiSwitch，原生 View 复刻",
+    "trackWidthDp": 64,
+    "trackHeightDp": 28,
+    "thumbWidthDp": 38,
+    "thumbHeightDp": 24,
+    "thumbInsetDp": 2,
+    "thumbPressScaleX": 1.22,
+    "thumbPressScaleY": 1.34,
+    "gel": 0.6,
+    "overdragDp": 3
+  },
+  "glass": {
+    "note": "液态玻璃材质：mochi 的 MochiGlass 材质层（背景录制/模糊/折射/染色/镜面高光/轮廓环/外投影），AGSL 不可用时用放大背景近似折射",
+    "blurDp": 16,
+    "captureScale": 0.3,
+    "scale": 1.02,
+    "tintLight": 0.72,
+    "tintDark": 0.66,
+    "specularLight": 0.26,
+    "specularDark": 0.18,
+    "rimLight": 0.55,
+    "rimDark": 0.32,
+    "rimWidthDp": 1.2,
+    "shadowAlpha": 0.18,
+    "shadowSpreadDp": 20
+  },
+  "bezel": {
+    "note": "倒角光学：SDF 高度剖面 + 双瓣法线高光 + 三通道色散（取值参考 QWEA0/Liquid-Glass-Android 与 styropyr0/Prismal）",
+    "widthDp": 9,
+    "falloff": 2,
+    "specularGain": 0.55,
+    "specularSharp": 220,
+    "specularSoft": 10,
+    "dispersionPx": 0.35,
+    "lightAngleDeg": 232,
+    "thickness": 0.05,
+    "rimLift": 0.95,
+    "wallMaxTilt": 14
+  },
+  "lens": {
+    "note": "背景折射：移植 Kyant0/AndroidLiquidGlass 的 RoundedRectRefractionShader（circleMap 剖面 + 往外采样 + 色散）",
+    "heightDp": 8,
+    "amountDp": 7,
+    "dispersion": 0.5,
+    "rimAlpha": 0.9,
+    "rimFalloff": 1.6,
+    "rimUpAlpha": 0.3,
+    "rimDownAlpha": 0.05,
+    "rimWidthPx": 0.6,
+    "specAlpha": 0.0,
+    "specCenterX": 0.16,
+    "specCenterY": -0.14,
+    "specRadius": 0.56,
+    "saturate": 1.7,
+    "tintLight": 0.08,
+    "tintDark": 0.045,
+    "marginDp": 26
+  },
+  "dock": {
+    "note": "移植 fl_clash 的 navigation_dock.dart（iOS 26 tab bar 手感）：抬起、果冻、染色放大、飞向下一项。长度单位 dp，时间单位秒，比例单位 1。entryJelly* 给我的入口格子拖拽用：速度 dp/s 归一的果冻拉伸",
+    "rowHeightDp": 46,
+    "padHDp": 8,
+    "padVDp": 6,
+    "overhangDp": 4,
+    "lensGrowthDp": 4,
+    "lensMagnify": 0.16,
+    "jellyStretch": 0.2,
+    "jellySquash": 0.15,
+    "jellyAspect": 1.4,
+    "jellySpeed": 3,
+    "jellyBrake": 25,
+    "overdrag": 0.35,
+    "pullLimit": 0.21875,
+    "pullStretch": 0.5,
+    "flingMs": 100,
+    "pressGrowth": 0.25,
+    "maxPressGrowthDp": 16,
+    "liftSnap": 0.975,
+    "liftRelease": 0.04,
+    "trackResponse": 0.12,
+    "trackDamping": 1,
+    "pressResponse": 0.262,
+    "pressDamping": 0.625,
+    "followResponse": 0.196,
+    "followDamping": 0.9,
+    "liftResponse": 0.262,
+    "liftDamping": 0.625,
+    "travelResponse": 0.4,
+    "travelDamping": 0.85,
+    "jellyResponse": 0.628,
+    "jellyDamping": 0.4,
+    "settleResponse": 0.5,
+    "settleDamping": 0.55,
+    "platterAlpha": 0.85,
+    "platterFade": 0.25,
+    "releaseResponse": 0.4,
+    "releaseDamping": 0.375,
+    "liftReleaseResponse": 0.4,
+    "liftReleaseDamping": 0.375,
+    "entryJellyStretch": 0.14,
+    "entryJellySpeed": 600
+  },
+  "segmented": {
+    "note": "分段控件（深色模式三选一）：轨道内 4dp 留白，玻璃药丸指示器可拖拽换段。长度单位 dp，比例单位 1",
+    "trackInsetDp": 4,
+    "pillInsetDp": 1,
+    "moveResponse": 0.34,
+    "moveDamping": 0.86,
+    "dragResponse": 0.262,
+    "dragDamping": 0.625,
+    "stretchMaxDp": 7,
+    "stretchGain": 0.55,
+    "pillTintLight": 0.58,
+    "pillTintDark": 0.74,
+    "pillSpecularLight": 0.55,
+    "pillSpecularDark": 0.24,
+    "pillRimLight": 0.9,
+    "pillRimDark": 0.42,
+    "pillEdgeLight": 0.1,
+    "pillEdgeDark": 0.28,
+    "pillShadowAlpha": 0.2,
+    "pillShadowSpreadDp": 10,
+    "toneChipLight": 0.4,
+    "toneChipDark": 0.66,
+    "toneFieldLight": 0.46,
+    "toneFieldDark": 0.62,
+    "toneSpecularLight": 0.22,
+    "toneSpecularDark": 0.16,
+    "toneFilledLight": 0.9,
+    "toneFilledDark": 0.88,
+    "toneFloatLight": 0.62,
+    "toneFloatDark": 0.5
+  },
+  "state": {
+    "hover": 0.08,
+    "focus": 0.1,
+    "pressed": 0.1,
+    "dragged": 0.16,
+    "disabledContainer": 0.12,
+    "disabledContent": 0.38
+  },
+  "motion": {
+    "short1": 50,
+    "short2": 100,
+    "short3": 150,
+    "short4": 200,
+    "medium1": 250,
+    "medium2": 300,
+    "medium3": 350,
+    "medium4": 400,
+    "long1": 450,
+    "long2": 500
+  },
+  "type": {
+    "displayLarge": 57,
+    "displayMedium": 45,
+    "displaySmall": 36,
+    "headlineLarge": 32,
+    "headlineMedium": 28,
+    "headlineSmall": 24,
+    "titleLarge": 22,
+    "titleMedium": 16,
+    "titleSmall": 14,
+    "bodyLarge": 16,
+    "bodyMedium": 14,
+    "bodySmall": 12,
+    "labelLarge": 14,
+    "labelMedium": 12,
+    "labelSmall": 11
+  },
+  "typeScale": {
+    "micro": {
+      "size": 10,
+      "line": 14,
+      "note": "组件内小码标、极次要标记（补位档）"
+    },
+    "label": {
+      "size": 11,
+      "line": 16,
+      "note": "UI 标签、角标（label-small 11/16）"
+    },
+    "caption": {
+      "size": 12,
+      "line": 16,
+      "note": "行副标题、说明文字（body-small 12/16）"
+    },
+    "footnote": {
+      "size": 13,
+      "line": 18,
+      "note": "分组说明、分段选择器文字（iOS footnote 13/18）"
+    },
+    "body": {
+      "size": 14,
+      "line": 20,
+      "note": "正文、设置行主标题（body-medium 14/20）"
+    },
+    "title": {
+      "size": 17,
+      "line": 22,
+      "note": "卡片标题、弹窗标题、面板顶栏（iOS navTitle 17/22 Semibold）"
+    },
+    "section": {
+      "size": 18,
+      "line": 24,
+      "note": "区块标题（title-medium 16 与 title-large 22 之间补位）"
+    },
+    "headline": {
+      "size": 22,
+      "line": 28,
+      "note": "一级页大标题备用（title-large 22/28）"
+    },
+    "display": {
+      "size": 28,
+      "line": 36,
+      "note": "顶栏大标题（headline-medium 28/36）"
+    },
+    "largetitle": {
+      "size": 34,
+      "line": 41,
+      "note": "首页内容区大标题（iOS largeTitle 34/41 Bold）"
+    }
+  },
+  "appMotion": {
+    "pageMove": {
+      "ms": 220,
+      "scale": "SHORT3",
+      "use": "页内翻页位移与标题跟随"
+    },
+    "itemRise": {
+      "ms": 220,
+      "scale": "SHORT4",
+      "use": "列表项依次浮起"
+    },
+    "panelIn": {
+      "ms": 440,
+      "scale": "MEDIUM1",
+      "use": "二级页整页滑入"
+    },
+    "panelOut": {
+      "ms": 300,
+      "scale": "SHORT4",
+      "use": "二级页退场（返回要干脆）"
+    },
+    "fadeSmall": {
+      "ms": 160,
+      "scale": "SHORT3",
+      "use": "小元素淡入淡出：返回钮、开关滑块、拖拽落位、弹窗淡入"
+    },
+    "fadeOverlay": {
+      "ms": 150,
+      "scale": "SHORT3",
+      "use": "首启说明层淡出移除"
+    },
+    "splashIn": {
+      "ms": 250,
+      "scale": "MEDIUM1",
+      "use": "首启说明层淡入"
+    },
+    "splashCard": {
+      "ms": 300,
+      "scale": "MEDIUM2",
+      "use": "首启卡片从 96% 放大"
+    },
+    "takeRow": {
+      "ms": 250,
+      "scale": "MEDIUM1",
+      "use": "已取行滑出收起"
+    },
+    "dialogIn": {
+      "ms": 200,
+      "scale": "SHORT4",
+      "use": "弹窗进场缩放 0.94→1"
+    },
+    "dialogOut": {
+      "ms": 150,
+      "scale": "SHORT3",
+      "use": "弹窗退场（比进场快）"
+    },
+    "navIn": {
+      "ms": 300,
+      "scale": "MEDIUM2",
+      "use": "窗口级页面进入（普通 Activity 兜底）"
+    },
+    "navBack": {
+      "ms": 250,
+      "scale": "MEDIUM1",
+      "use": "窗口级页面返回（比进入短）"
+    },
+    "stagger": {
+      "ms": 28,
+      "scale": "SHORT1",
+      "use": "列表浮起的相邻行间隔"
+    }
+  },
+  "frost": {
+    "note": "毛玻璃（参考 chrisbanes/haze）：背景真实模糊 + surface 染色 + 细噪点。磨砂态用它，液态态用 lens/bezel",
+    "blurDp": 9,
+    "noise": 0.055,
+    "saturate": 1.08,
+    "tintLight": 0.62,
+    "tintDark": 0.52,
+    "liftLight": 0.06,
+    "liftDark": 0.1,
+    "marginDp": 24
+  },
+  "mochiMotion": {
+    "note": "编排档位严格取 mochi-compose 0.3.0 MochiMotionScheme / MochiMotions：spatial k=(2π/r)² 由 stiffness 换算，effects 临界阻尼，收起统一不回弹",
+    "fastSpatialResponse": 0.222,
+    "fastSpatialDamping": 0.6,
+    "defaultSpatialResponse": 0.322,
+    "defaultSpatialDamping": 0.8,
+    "slowSpatialResponse": 0.444,
+    "slowSpatialDamping": 0.8,
+    "fastEffectsResponse": 0.102,
+    "fastEffectsDamping": 1.0,
+    "defaultEffectsResponse": 0.157,
+    "defaultEffectsDamping": 1.0,
+    "slowEffectsResponse": 0.222,
+    "slowEffectsDamping": 1.0,
+    "menuOpenResponse": 0.4,
+    "menuOpenDamping": 0.8,
+    "menuCloseResponse": 0.3,
+    "menuCloseDamping": 1.0,
+    "jellyResponse": 0.363,
+    "jellyDamping": 0.45,
+    "pageResponse": 0.444,
+    "pageDamping": 0.8,
+    "presentResponse": 0.444,
+    "presentDamping": 0.8,
+    "popResponse": 0.4,
+    "popDamping": 0.8,
+    "controlResponse": 0.322,
+    "controlDamping": 0.8,
+    "settleResponse": 0.3,
+    "settleDamping": 1.0,
+    "bounceResponse": 0.363,
+    "bounceDamping": 0.45,
+    "pressDownResponse": 0.222,
+    "pressDownDamping": 0.6,
+    "pressReleaseResponse": 0.38,
+    "pressReleaseDamping": 0.62,
+    "segmentStretchResponse": 0.222,
+    "segmentStretchDamping": 0.6,
+    "sliderOvershootResponse": 0.322,
+    "sliderOvershootDamping": 0.8,
+    "fadeMs": 157,
+    "fadeOutMs": 102
+  }
+}

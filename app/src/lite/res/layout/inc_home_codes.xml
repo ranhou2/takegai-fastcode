@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  精简版没有取件码：这个文件覆盖 main 里的 inc_home_codes.xml。
+
+  覆盖后精简版安装包里就只剩这 0dp 的一块——标题行、四个按钮、
+  列表容器、空态文案都不存在，不是运行时 setVisibility(GONE)。
+-->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="0dp" />

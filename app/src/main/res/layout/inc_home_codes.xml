@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  首页「取件码」整块（Material 3）：
+  分组标题 + 收起 / 全部 → Filled 主按钮 → 三枚 tonal 胶囊 → 取件码卡片列表 → 空态。
+
+  单独成文件是为了档位裁剪：精简版没有取件码，它的
+  src/lite/res/layout/inc_home_codes.xml 是一个 0dp 的空 View。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/codes_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/codes_section_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/codes_title"
+            android:textColor="@color/m3_on_surface"
+            android:textSize="@dimen/ts_section"
+            android:lineHeight="@dimen/ts_line_section"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btn_codes_toggle"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/codes_toggle_hide"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption" />
+
+        <TextView
+            android:id="@+id/btn_codes_all"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:text="@string/codes_more"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/codes_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/codes_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginTop="6dp"
+            android:text="@string/codes_hint"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption"
+            android:visibility="gone" />
+
+        <!-- 主操作：Filled Button，图标在代码里加（feature 会改文案，图标不动） -->
+        <TextView
+            android:id="@+id/btn_read_sms"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_primary_pill"
+            android:clickable="true"
+            android:drawablePadding="8dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/read_sms_button"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body" />
+
+        <!-- 三个次操作：全部用描边按钮（白底细蓝边 + 蓝字），各自独立，没有滑动药丸 -->
+        <LinearLayout
+            android:id="@+id/action_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_paste"
+                style="@style/UiStyleChip"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/codes_paste"
+                android:textSize="@dimen/ts_caption" />
+
+            <TextView
+                android:id="@+id/btn_manual"
+                style="@style/UiStyleChip"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/codes_manual"
+                android:textSize="@dimen/ts_caption" />
+
+            <TextView
+                android:id="@+id/btn_screen"
+                style="@style/UiStyleChip"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/screen_button"
+                android:textSize="@dimen/ts_caption" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/codes_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+
+        <include
+            android:id="@+id/codes_empty"
+            layout="@layout/view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

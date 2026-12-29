@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 大取件码组件：4×3，最多六条待取码 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_desc_big"
+    android:initialLayout="@layout/widget_codes_big"
+    android:minWidth="250dp"
+    android:minHeight="290dp"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="4"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

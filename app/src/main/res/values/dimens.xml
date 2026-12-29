@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  由 tools/gen_tokens.py 从 tools/m3_tokens.json 生成，不要手改。
+  字号：布局 android:textSize="@dimen/ts_xxx"；Java Tokens.TypeScale.XXX。
+  圆角：drawable android:radius="@dimen/radius_xxx"；Java Tokens.Shape.XXX。
+  桌面小组件（RemoteViews）按组件尺寸锁死，不在此列。
+-->
+<resources>
+    <!-- 组件内小码标、极次要标记（补位档） -->
+    <dimen name="ts_micro">10sp</dimen>
+    <dimen name="ts_line_micro">14sp</dimen>
+    <!-- UI 标签、角标（label-small 11/16） -->
+    <dimen name="ts_label">11sp</dimen>
+    <dimen name="ts_line_label">16sp</dimen>
+    <!-- 行副标题、说明文字（body-small 12/16） -->
+    <dimen name="ts_caption">12sp</dimen>
+    <dimen name="ts_line_caption">16sp</dimen>
+    <!-- 分组说明、分段选择器文字（iOS footnote 13/18） -->
+    <dimen name="ts_footnote">13sp</dimen>
+    <dimen name="ts_line_footnote">18sp</dimen>
+    <!-- 正文、设置行主标题（body-medium 14/20） -->
+    <dimen name="ts_body">14sp</dimen>
+    <dimen name="ts_line_body">20sp</dimen>
+    <!-- 卡片标题、弹窗标题、面板顶栏（iOS navTitle 17/22 Semibold） -->
+    <dimen name="ts_title">17sp</dimen>
+    <dimen name="ts_line_title">22sp</dimen>
+    <!-- 区块标题（title-medium 16 与 title-large 22 之间补位） -->
+    <dimen name="ts_section">18sp</dimen>
+    <dimen name="ts_line_section">24sp</dimen>
+    <!-- 一级页大标题备用（title-large 22/28） -->
+    <dimen name="ts_headline">22sp</dimen>
+    <dimen name="ts_line_headline">28sp</dimen>
+    <!-- 顶栏大标题（headline-medium 28/36） -->
+    <dimen name="ts_display">28sp</dimen>
+    <dimen name="ts_line_display">36sp</dimen>
+    <!-- 首页内容区大标题（iOS largeTitle 34/41 Bold） -->
+    <dimen name="ts_largetitle">34sp</dimen>
+    <dimen name="ts_line_largetitle">41sp</dimen>
+
+    <!-- 官方形状刻度：整表输出，业务实际只用到其中几档；没用到的保留作刻度对照（Lint 报 unused 属正常） -->
+    <dimen name="radius_extraSmall">4dp</dimen>
+    <dimen name="radius_small">8dp</dimen>
+    <dimen name="radius_medium">12dp</dimen>
+    <dimen name="radius_large">16dp</dimen>
+    <dimen name="radius_extraLarge">28dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+
+    <!-- 应用圆角档：数值沿用现状，只为消除散落的硬编码 -->
+    <!-- 标题/分组前的细竖条，近乎方角 -->
+    <dimen name="radius_bar">2dp</dimen>
+    <!-- SeekBar 轨道：4dp 高收成半圆 -->
+    <dimen name="radius_field">3dp</dimen>
+    <!-- 地址小标签，比 small(8) 低半档 -->
+    <dimen name="radius_tag">7dp</dimen>
+    <!-- 整行选中底色，比 large(16) 略收一档 -->
+    <dimen name="radius_rowTint">14dp</dimen>
+    <!-- 设备卡 / 玻璃卡，比标准卡片紧凑一档 -->
+    <dimen name="radius_cardCompact">22dp</dimen>
+    <!-- 标准卡片 / 动作软底 / 风格 chip，官方 16 与 28 之间的折中 -->
+    <dimen name="radius_card">24dp</dimen>
+    <!-- 设置胶囊 / 分段外框 / 浮层背景 -->
+    <dimen name="radius_pill">24dp</dimen>
+    <!-- 搜索框 / 主操作按钮，胶囊的大号档 -->
+    <dimen name="radius_pillLarge">26dp</dimen>
+</resources>

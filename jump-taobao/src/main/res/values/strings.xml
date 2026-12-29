@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 桌面图标下面显示的名字 -->
+    <string name="app_name">淘宝取件码</string>
+
+    <!-- 深链没被接住、只能打开淘宝首页时 -->
+    <string name="guide_open_in_app">已打开淘宝，请在首页进入取件身份码</string>
+
+    <!-- 没装淘宝，用浏览器打开网页版时 -->
+    <string name="guide_web_fallback">没装淘宝，已用浏览器打开网页版身份码</string>
+
+    <!-- 全部失败 -->
+    <string name="toast_fail">暂时打不开淘宝取件码</string>
+</resources>

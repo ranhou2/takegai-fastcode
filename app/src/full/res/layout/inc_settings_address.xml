@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 预设地址页：列出常收的几个地址，点一条改，右边「删」。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="16dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="primary"
+            android:text="@string/settings_address_title"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="@dimen/ts_title"
+            android:lineHeight="@dimen/ts_line_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:tag="secondary"
+            android:text="@string/settings_address_sub"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="@dimen/ts_footnote"
+            android:lineHeight="@dimen/ts_line_footnote" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/address_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/address_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:tag="secondary"
+        android:text="@string/address_empty"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="@dimen/ts_footnote"
+        android:lineHeight="@dimen/ts_line_footnote" />
+
+    <TextView
+        android:id="@+id/btn_address_add"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_paper_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:tag="accent"
+        android:text="@string/address_add"
+        android:textColor="@color/m3_primary"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:tag="secondary"
+        android:text="@string/address_page_hint"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="@dimen/ts_label"
+        android:lineHeight="@dimen/ts_line_label" />
+</LinearLayout>

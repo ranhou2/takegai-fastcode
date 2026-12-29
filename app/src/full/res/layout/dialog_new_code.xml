@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自动识别到取件码时的弹窗：一条大码 + 来源，两个动作。
+  和「手动添加」那张卡同一套底（bg_dialog_card），视觉上是一家的。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_card"
+    android:orientation="vertical"
+    android:paddingStart="22dp"
+    android:paddingTop="22dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/new_code_title"
+        android:textColor="@color/m3_on_surface"
+        android:textSize="@dimen/ts_section"
+        android:lineHeight="@dimen/ts_line_section"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/new_code_sub"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_caption"
+        android:lineHeight="@dimen/ts_line_caption" />
+
+    <TextView
+        android:id="@+id/dlg_new_code"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:letterSpacing="0.04"
+        android:textColor="@color/m3_on_surface"
+        android:textSize="@dimen/ts_display"
+        android:lineHeight="@dimen/ts_line_display"
+        android:textStyle="bold"
+        android:typeface="monospace" />
+
+    <TextView
+        android:id="@+id/dlg_new_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_caption"
+        android:lineHeight="@dimen/ts_line_caption" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/dlg_new_copy"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_add_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="@string/codes_copy"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body" />
+
+        <TextView
+            android:id="@+id/dlg_new_ok"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_paper_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:text="@string/new_code_ok"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色对话框里的一行：深色卡底 + 深色按压反馈 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/m3d_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_large" />
+            <solid android:color="@color/m3d_surface_container" />
+        </shape>
+    </item>
+</ripple>

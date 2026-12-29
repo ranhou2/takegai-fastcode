@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  取件码首页区块里的控件 id。
+
+  这些 id 定义在 inc_home_codes.xml 里，而精简版用空布局覆盖了那个文件，
+  如果只靠布局里的 @+id，精简版的 R.id 里就不会有它们，共享的 MainActivity
+  会编译不过。在这里统一声明一次，三档的 R.id 都齐全；精简版里对应的
+  findViewById 只会返回 null（代码里都做了空判断）。
+-->
+<resources>
+    <item name="codes_header" type="id" />
+    <item name="codes_section_title" type="id" />
+    <item name="btn_codes_toggle" type="id" />
+    <item name="btn_codes_all" type="id" />
+    <item name="codes_body" type="id" />
+    <item name="codes_hint" type="id" />
+    <item name="btn_read_sms" type="id" />
+    <item name="btn_paste" type="id" />
+    <item name="btn_manual" type="id" />
+    <item name="btn_screen" type="id" />
+    <item name="codes_panel" type="id" />
+    <item name="codes_empty" type="id" />
+    <!-- 首页三段动作的容器（LiquidSegmented）。精简版覆盖了 inc_home_codes，
+         这里声明一次，三档的 R.id 才都齐全 -->
+    <item name="action_bar" type="id" />
+
+    <!-- 设置页里只有标准版 / 专业版才有的四页容器。
+         它们的布局在 src/full/res/layout，精简版没有；这里声明一次，
+         三档的 R.id 都齐全，共享的 SettingsPanel 才编译得过。
+         精简版里 findViewById 返回 null，切页逻辑里已经判空。 -->
+    <item name="page_screen" type="id" />
+    <item name="page_widget" type="id" />
+    <item name="page_address" type="id" />
+    <item name="page_sms" type="id" />
+    <item name="page_backup" type="id" />
+    <item name="page_sms_days" type="id" />
+    <item name="page_sms_interval" type="id" />
+
+    <!-- 这些 id 定义在已经搬去 src/full/res 的布局里（读屏页 / 短信行），
+         但共享的 SettingsPanel 与 SettingsFeature 仍按 id 找控件/整段隐藏。
+         精简版声明一次即可：findViewById 返回 null，判空逻辑照常走。 -->
+    <item name="card_general" type="id" />
+    <item name="card_screen" type="id" />
+    <item name="card_about" type="id" />
+    <item name="card_support" type="id" />
+    <item name="row_sms_realtime" type="id" />
+    <item name="row_auto_capture" type="id" />
+    <item name="row_sms_days" type="id" />
+    <item name="row_sms_auto" type="id" />
+    <item name="row_sms_interval" type="id" />
+    <item name="row_keep_alive" type="id" />
+
+    <!-- 单选控件（分段按钮 / 竖排卡片）的原始文字，挂在 View 的 tag 上。
+         选中勾是拼进文本里的，重复上色时用它取回不带勾的标签。 -->
+    <item name="tag_choice_label" type="id" />
+</resources>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  精简版：只有「我的入口」跳转。
+
+  代码里已经用 FlavorConfig 挡住这些功能，这里再从清单里摘掉对应的组件与权限，
+  做到「装上都看不见、系统也不会为它们拉起进程」：
+    * 取件码相关的四个桌面组件
+    * 读屏取码的无障碍服务
+    * 短信接收 / 定时监听 / 开机恢复
+  入口类组件（一个入口、两个入口、五个入口、2×2、4×2）保留，它们就是「我的入口」的桌面形态。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 版本检查：只拉几百字节的 version.json，不传任何数据。
+         精简版此前不联网，现在唯一用途就是检查更新 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
+    <!-- 精简版没有读屏取码，也没有常驻服务：Shizuku 凭证、前台服务、悬浮窗都不该出现在
+         系统权限列表里。删掉凭证的同时把 Shizuku 的 provider 一起摘掉。 -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
+
+    <application android:enableOnBackInvokedCallback="true">
+        <!-- 精简版主界面：整套用 mochi-compose（Compose）重写，三套桌面图标都落到这里 -->
+        <activity
+            android:name=".LiteActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|touchscreen"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity-alias
+            android:name=".LauncherDefault"
+            android:targetActivity=".LiteActivity"
+            tools:replace="android:targetActivity" />
+        <activity-alias
+            android:name=".LauncherBlue"
+            android:targetActivity=".LiteActivity"
+            tools:replace="android:targetActivity" />
+        <activity-alias
+            android:name=".LauncherDark"
+            android:targetActivity=".LiteActivity"
+            tools:replace="android:targetActivity" />
+
+        <provider android:name="rikka.shizuku.ShizukuProvider" tools:node="remove" />
+        <!-- 这两个 Activity 随功能代码一起搬进了 src/full：取件码排序页、分享转交壳 -->
+        <activity android:name=".SortActivity" tools:node="remove" />
+        <activity android:name=".CodesActivity" tools:node="remove" />
+        <service android:name=".screen.ScreenHost" tools:node="remove" />
+        <receiver android:name=".widget.CodesWidgetProvider" tools:node="remove" />
+        <receiver android:name=".widget.TinyCodesWidgetProvider" tools:node="remove" />
+        <receiver android:name=".widget.BigCodesWidgetProvider" tools:node="remove" />
+        <receiver android:name=".widget.GridCodesWidgetProvider" tools:node="remove" />
+        <receiver android:name=".widget.MidCodesWidgetProvider" tools:node="remove" />
+
+        <service android:name=".screen.HarvestService" tools:node="remove" />
+        <receiver android:name=".screen.KeepAliveReceiver" tools:node="remove" />
+        <receiver android:name=".screen.SmsReceiver" tools:node="remove" />
+        <service android:name=".screen.SmsWatchService" tools:node="remove" />
+        <receiver android:name=".screen.BootReceiver" tools:node="remove" />
+    </application>
+</manifest>

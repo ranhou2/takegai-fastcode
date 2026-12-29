@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  手动添加 / 编辑取件码的弹窗：一张圆角卡，输入框自己画背景。
+  下面那行实时显示「识别成了什么」，边打边看，省得存完才发现认错。
+
+  结构：上面是可滚动的内容，底部「取消 / 保存」浮在卡片底边。
+  这样键盘一弹、窗口被压矮时，按钮永远贴在窗口底、不会被内容挤出卡片；
+  滚动区用 marginBottom 让出按钮条那一条，滚到底也不会压住按钮。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_card">
+
+    <ScrollView
+        android:id="@+id/dlg_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="68dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingTop="22dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/dlg_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/codes_add_title"
+                android:textColor="@color/m3_on_surface"
+                android:textSize="@dimen/ts_section"
+                android:lineHeight="@dimen/ts_line_section"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/dlg_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/codes_dialog_sub"
+                android:textColor="@color/m3_on_surface_variant"
+                android:textSize="@dimen/ts_caption"
+                android:lineHeight="@dimen/ts_line_caption" />
+
+            <EditText
+                android:id="@+id/dlg_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_dialog_row"
+                android:gravity="top|start"
+                android:hint="@string/codes_hint"
+                android:inputType="textMultiLine|textCapCharacters"
+                android:lineHeight="@dimen/ts_line_body"
+                android:minLines="2"
+                android:maxLines="5"
+                android:padding="14dp"
+                android:textColor="@color/m3_on_surface"
+                android:textColorHint="@color/m3_on_surface_variant"
+                android:textSize="@dimen/ts_body" />
+
+            <TextView
+                android:id="@+id/dlg_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/m3_primary"
+                android:textSize="@dimen/ts_caption"
+                android:lineHeight="@dimen/ts_line_caption" />
+
+            <!-- 物品：自己敲，或者点下面预设的胶囊。预设可长按删除，新敲的保存时自动收进预设 -->
+            <EditText
+                android:id="@+id/dlg_goods"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_dialog_row"
+                android:hint="@string/codes_goods_hint"
+                android:inputType="text"
+                android:lineHeight="@dimen/ts_line_body"
+                android:maxLength="8"
+                android:maxLines="1"
+                android:padding="14dp"
+                android:textColor="@color/m3_on_surface"
+                android:textColorHint="@color/m3_on_surface_variant"
+                android:textSize="@dimen/ts_body" />
+
+            <HorizontalScrollView
+                android:id="@+id/dlg_goods_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipToPadding="false"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/dlg_goods_presets"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/dlg_goods_tip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/codes_goods_tip"
+                android:textColor="@color/m3_on_surface_variant"
+                android:textSize="@dimen/ts_label"
+                android:lineHeight="@dimen/ts_line_label" />
+
+            <!-- 只在编辑已有记录时显示：给这条码补一个预设取件点简称 -->
+            <TextView
+                android:id="@+id/dlg_point"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_dialog_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:lineHeight="@dimen/ts_line_body"
+                android:padding="14dp"
+                android:textColor="@color/m3_on_surface"
+                android:textSize="@dimen/ts_body"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 浮在卡片底边的按钮：不参与滚动，键盘顶上来也始终贴着窗口底 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="22dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="22dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/dlg_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_add_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="@string/codes_cancel"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body" />
+
+        <TextView
+            android:id="@+id/dlg_save"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_paper_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:text="@string/codes_save"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

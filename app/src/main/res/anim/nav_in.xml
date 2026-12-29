@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  进入下一个界面：新页从右侧 14% 处推到原位。
+
+  只走 14% 而不是整屏，是因为这个应用里最远的跳转也只是「首页 → 设置」，
+  整屏横移在这个距离上显得太用力；14% 已经足够让眼睛读出「往里进了一层」。
+
+  写法上刻意和系统 @android:anim/slide_in_left 保持一致：<set> 包一层、
+  插值器用 decelerate。裸的 <translate> 当根节点在这种窗口动画里会被当成
+  「没有位移」，实测表现就是硬切——踩过一次，不再踩。
+
+  这里不做透明度：窗口动画和页内翻页可能同时发生（比如从桌面深链直接进某个
+  二级页），两层都半透明会叠出「两个页面糊在一起」的重影。位移已经能说清方向。
+
+  由 tools/gen_tokens.py 生成，时长来自 m3_tokens.json 的 appMotion，不要手改。
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/m3_emphasized_in">
+    <translate
+        android:duration="300"
+        android:fromXDelta="14%p"
+        android:toXDelta="0" />
+</set>

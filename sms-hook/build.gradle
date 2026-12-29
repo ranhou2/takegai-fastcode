@@ -1,0 +1,49 @@
+// 取件快码的 LSPosed 辅助模块：只做一件事——
+// 在系统电话数据库进程里截住「短信写入收件箱」，把原文显式广播给主 App。
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.takegai.fastcode.smshook'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.takegai.fastcode.smshook'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // 和主 App 同一把 key：模块本身不需要签名权限，
+    // 但同签名便于以后加 signature 校验，也方便统一发版。
+    signingConfigs {
+        takegai {
+            storeFile file('../keystore/takegai-debug.jks')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.takegai
+        }
+        release {
+            signingConfig signingConfigs.takegai
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // 只在编译期用；运行期由 LSPosed 提供真正的 Xposed API
+    compileOnly project(':xposed-stub')
+}

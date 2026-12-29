@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 快捷设置磁贴 API 24 才有：低版本直接禁用这个组件 -->
+    <bool name="qs_tile_enabled">false</bool>
+</resources>

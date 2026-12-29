@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 标准版：精简版 + 取件码 + 识别屏幕。包名 com.takegai.fastcode.standard -->
+<resources>
+    <string name="app_name">取件快码-标准版</string>
+    <string name="flavor_tier">标准版</string>
+    <!-- 标准版没有驿站地址簿，设置页副标题不能提「驿站」 -->
+    <string name="settings_subtitle">外观、取码、读屏，一张名片</string>
+    <!-- 标准版两种取屏方式：共享屏幕默认，无障碍兜底；都不需要 Shizuku / Root -->
+    <string name="hub_mode_desc">共享屏幕 / 无障碍</string>
+    <string name="mode_desc">标准版可选「共享屏幕」或「无障碍」；共享屏幕不用开无障碍，无障碍可作为兜底，都不需要 Shizuku 或 Root。</string>
+    <string name="about_summary">点一下出码，扫完就走。能认屏幕上的取件码，也能自己敲。无广告、不联网，配置只存在本机。</string>
+</resources>

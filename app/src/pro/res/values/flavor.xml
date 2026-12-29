@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 专业版：当前全部功能。包名沿用 com.takegai.fastcode，老用户可直接覆盖升级 -->
+<resources>
+    <string name="app_name">取件快码-专业版</string>
+    <string name="flavor_tier">专业版</string>
+    <string name="settings_subtitle">外观、取码、驿站，一张名片</string>
+    <string name="about_summary">点一下出码，扫完就走。短信自动收码、驿站地址簿、桌面组件全都在。无广告、不联网，配置只存在本机。</string>
+</resources>

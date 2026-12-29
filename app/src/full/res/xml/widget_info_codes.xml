@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  取件码小组件：桌面上直接看最近几条「待取」的码。
+  updatePeriodMillis=0：不做定时刷新，只在添加 / 数据变化时由应用主动重画，零后台唤醒。
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_desc_codes"
+    android:initialLayout="@layout/widget_codes"
+    android:minWidth="180dp"
+    android:minHeight="220dp"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="3"
+    android:targetCellHeight="3"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

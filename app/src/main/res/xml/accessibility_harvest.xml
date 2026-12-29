@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  璇诲睆鍙栫爜鐨勬棤闅滅閰嶇疆銆?
+  浜嬩欢绫诲瀷鏁呮剰鍙暀鏈€灏忕殑涓ょ被锛氭湰鍔熻兘涓嶉潬浜嬩欢瑙﹀彂锛屽彧鏈夌敤鎴风偣銆岃杩欎竴灞忋€嶆椂鎵嶅幓瑕佷竴娆¤妭鐐规爲锛?  鎵€浠ヨ繖閲屽０鏄庝簨浠跺彧鏄负浜嗘湇鍔¤兘琚甯歌繛涓婏紝涓嶄細浜х敓鍚庡彴閲囬泦銆?  notificationTimeout 缁?300ms锛岄伩鍏嶇獥鍙ｈ繛缁彉鍖栨椂琚绻佸洖璋冦€?-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/screen_desc"
+    android:notificationTimeout="300"
+    android:packageNames="com.cainiao.wireless,com.taobao.taobao,com.xunmeng.pinduoduo,com.jingdong.app.mall,com.ss.android.ugc.aweme,com.ss.android.ugc.aweme.lite,com.smile.gifmaker,com.kuaishou.nebula,com.shizhuang.duapp,me.ele,com.sankuai.meituan,com.tencent.mm,com.android.mms,com.google.android.apps.messaging,com.samsung.android.messaging"
+    android:settingsActivity="com.takegai.fastcode.SettingsActivity" />
+
+

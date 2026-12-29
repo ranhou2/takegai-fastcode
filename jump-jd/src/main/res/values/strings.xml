@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">京东取件码</string>
+    <string name="service_label">京东取件码 · 自动点按</string>
+
+    <string name="title">京东取件身份码</string>
+    <string name="subtitle">点一下，自动带你走到身份码</string>
+
+    <string name="desc_title">它是怎么走的</string>
+    <string name="desc_body">我的 → 京东服务 → 京东快递 → 学生专享 → 取件身份码</string>
+    <string name="desc_note">开启无障碍后，本应用只在这 5 步里点按你屏幕上显示的文字，走完立即停止。它不读取内容、不联网、不保存任何数据。</string>
+
+    <string name="status_on">无障碍：已开启</string>
+    <string name="status_off">无障碍：未开启（必须先开启才能自动点按）</string>
+
+    <string name="btn_accessibility">开启无障碍服务</string>
+    <string name="btn_jump">去京东身份码</string>
+
+    <string name="tip_open_by_hand">没找到系统设置入口，请手动到「设置 → 无障碍」里开启</string>
+    <string name="tip_need_service">请先开启「京东取件码 · 自动点按」无障碍服务</string>
+    <string name="tip_no_jd">没有检测到京东 App，请先安装京东</string>
+    <string name="tip_running">正在打开京东并自动点按，请勿乱点屏幕</string>
+    <string name="nav_done">已到京东取件身份码</string>
+    <string name="nav_stuck">这一步没找到「%1$s」，正在尝试越过</string>
+</resources>

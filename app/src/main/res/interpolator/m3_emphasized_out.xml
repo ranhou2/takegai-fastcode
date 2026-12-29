@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  M3 emphasized-accelerate：越退越快。
+  由 tools/gen_tokens.py 生成，与 UiMotion.out() 同源，不要手改。
+-->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:pathData="M 0,0 C 0.3,0 0.8,0.15 1,1" />

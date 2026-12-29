@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  短信取码：三段白卡，先回答「现在怎么收码」，再给两个调节项，最后是保活。
+
+  1. 收码通道：实时接收 / 定时轮询两个开关 + 一行「当前：…」，不再让用户猜哪条在跑；
+  2. 轮询与回补：检测间隔五段分段器、回补天数一根滑杆，不再铺 7+5 张全宽大卡；
+  3. 后台运行：保活入口。
+
+  白卡底色由 FullSettingsFeature.skinSmsPage() 按深浅色统一铺（M3.card），
+  这里不写死背景；文字仍用 tag 交给 SettingsPanel.tintText 换肤。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="6dp"
+    android:paddingBottom="18dp">
+
+    <!-- ==================== 收码通道 ==================== -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="4dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="8dp"
+        android:tag="secondary"
+        android:text="@string/sms_section_channel"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/card_sms_channel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 实时接收：短信到达时系统直接送进来，不轮询 -->
+        <LinearLayout
+            android:id="@+id/row_sms_realtime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="68dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="primary"
+                    android:text="@string/sms_realtime_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:tag="secondary"
+                    android:text="@string/sms_realtime_desc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sms_realtime_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_state_badge"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:tag="accent"
+                android:textColor="@color/m3_primary"
+                android:textSize="@dimen/ts_caption"
+                android:lineHeight="@dimen/ts_line_caption" />
+        </LinearLayout>
+
+        <View
+            style="@style/SettingDivider"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp" />
+
+        <!-- 定时轮询：按间隔查收件箱，实时拿不到权限时兜底 -->
+        <LinearLayout
+            android:id="@+id/row_sms_auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="68dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="primary"
+                    android:text="@string/sms_auto_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:tag="secondary"
+                    android:text="@string/sms_auto_desc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sms_auto_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_state_badge"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:tag="accent"
+                android:textColor="@color/m3_primary"
+                android:textSize="@dimen/ts_caption"
+                android:lineHeight="@dimen/ts_line_caption" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 当前到底哪条通道在跑：由 SmsWatchService.driveLabel 现算 -->
+    <TextView
+        android:id="@+id/tv_sms_now"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:tag="secondary"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_footnote"
+        android:lineHeight="@dimen/ts_line_footnote" />
+
+    <!-- ==================== 轮询与回补 ==================== -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="4dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="8dp"
+        android:tag="secondary"
+        android:text="@string/sms_section_polling"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/card_sms_polling"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 检测间隔：五档一屏选完，标签在代码里按秒/分钟统一生成 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:tag="primary"
+                    android:text="@string/sms_interval_page_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_sms_interval_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:tag="accent"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:tag="secondary"
+                android:text="@string/sms_interval_row_desc"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="@dimen/ts_footnote"
+                android:lineHeight="@dimen/ts_line_footnote" />
+
+            <com.takegai.fastcode.widget.LiquidSegmented
+                android:id="@+id/seg_sms_interval"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:padding="4dp">
+
+                <TextView
+                    style="@style/UiStyleChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/ts_caption" />
+
+                <TextView
+                    style="@style/UiStyleChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/ts_caption" />
+
+                <TextView
+                    style="@style/UiStyleChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/ts_caption" />
+
+                <TextView
+                    style="@style/UiStyleChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/ts_caption" />
+
+                <TextView
+                    style="@style/UiStyleChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/ts_caption" />
+            </com.takegai.fastcode.widget.LiquidSegmented>
+        </LinearLayout>
+
+        <View
+            style="@style/SettingDivider"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp" />
+
+        <!-- 回补范围：1~7 天一根滑杆，右侧实时显示天数 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:tag="primary"
+                    android:text="@string/sms_days_page_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_sms_days_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:tag="accent"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:tag="secondary"
+                android:text="@string/sms_days_row_desc"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="@dimen/ts_footnote"
+                android:lineHeight="@dimen/ts_line_footnote" />
+
+            <com.takegai.fastcode.widget.MochiSlider
+                android:id="@+id/sms_days_seek"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <View
+            style="@style/SettingDivider"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp" />
+
+        <!-- 手动回补：从读屏页搬过来的动作行，回补天数和间隔就在上面，一起看才不迷路 -->
+        <LinearLayout
+            android:id="@+id/row_auto_capture"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="68dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="primary"
+                    android:text="@string/auto_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:tag="secondary"
+                    android:text="@string/auto_desc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/auto_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_state_badge"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:tag="accent"
+                android:textColor="@color/m3_primary"
+                android:textSize="@dimen/ts_caption"
+                android:lineHeight="@dimen/ts_line_caption" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ==================== 后台运行 ==================== -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="4dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="8dp"
+        android:tag="secondary"
+        android:text="@string/sms_section_keepalive"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/card_sms_keepalive"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 后台保活：跳到系统的省电 / 自启动页 -->
+        <LinearLayout
+            android:id="@+id/row_keep_alive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="68dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="primary"
+                    android:text="@string/keep_alive_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:tag="secondary"
+                    android:text="@string/keep_alive_desc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/keep_alive_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_state_badge"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:tag="accent"
+                android:text="@string/keep_alive_action"
+                android:textColor="@color/m3_primary"
+                android:textSize="@dimen/ts_caption"
+                android:lineHeight="@dimen/ts_line_caption" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

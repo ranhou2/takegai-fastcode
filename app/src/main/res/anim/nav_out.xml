@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  被压在下面的那一页：向左退 6%。
+  位移是给上面那页让出「纵深」的，不退出屏幕——退太多左侧会露出桌面
+  （两层之间出现一条缝），所以只走 6%。
+
+  由 tools/gen_tokens.py 生成，时长来自 m3_tokens.json 的 appMotion，不要手改。
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/m3_emphasized_in">
+    <translate
+        android:duration="300"
+        android:fromXDelta="0"
+        android:toXDelta="-6%p" />
+</set>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 墨黑底主题下的格子底板：深色 primary(AEC6FF) 的 15% 叠加，配浅字 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#26AEC6FF" />
+    <corners android:radius="@dimen/radius_medium" />
+    <stroke android:width="1dp" android:color="#1AAEC6FF" />
+</shape>

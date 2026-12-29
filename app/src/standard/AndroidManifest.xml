@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  标准版：精简版 + 取件码 + 识别屏幕。
+
+  短信三件套（接收器 / 定时监听服务 / 开机恢复）与取件码桌面组件属于专业版，
+  从清单里摘掉；读屏取码的无障碍服务要保留——标准版能用识别屏幕。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" />
+    <!-- 标准版虽然没有短信，但读屏服务需要开机自检（重启后提示重新开启无障碍），
+         所以 RECEIVE_BOOT_COMPLETED 与 BootReceiver 都保留 -->
+    <!-- 可选 AI 识别：默认离线不用网络，只有用户切到 AI 并填了接口才会发截图 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application>
+        <!-- 下拉通知栏里的单键快捷磁贴：点一下直接读屏，不打开 App -->
+        <service
+            android:name=".screen.ScanTileService"
+            android:enabled="@bool/qs_tile_enabled"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_scan"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- 快捷磁贴的透明中转页：只负责收起通知栏，然后触发读屏 -->
+        <activity
+            android:name=".screen.TileScanActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity="com.takegai.fastcode.tilescan"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver android:name=".widget.CodesWidgetProvider" tools:node="remove" />
+        <receiver android:name=".widget.TinyCodesWidgetProvider" tools:node="remove" />
+        <receiver android:name=".widget.BigCodesWidgetProvider" tools:node="remove" />
+        <receiver android:name=".widget.GridCodesWidgetProvider" tools:node="remove" />
+
+        <receiver android:name=".screen.SmsReceiver" tools:node="remove" />
+        <service android:name=".screen.SmsWatchService" tools:node="remove" />
+    </application>
+</manifest>

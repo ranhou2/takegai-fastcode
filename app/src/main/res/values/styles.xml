@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      浅色主题：系统 Material 无 ActionBar 主题，M3 蓝主色。
+      不使用 AppCompat / Material Components，避免任何第三方依赖；
+      M3 的语义色由 M3.java 在代码里取，主题色只负责系统控件（光标、选中柄）。
+    -->
+    <style name="AppTheme.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/m3_primary</item>
+        <item name="android:colorPrimaryDark">@color/m3_primary</item>
+        <item name="android:colorAccent">@color/m3_primary</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
+        <item name="android:statusBarColor">@color/m3_surface</item>
+        <!-- 导航栏透明，页面（壁纸 / 底色）一直铺到手势条后面；系统对比度蒙层关掉，
+             否则小米等 ROM 会在小白条区域盖一条白色/黑色带 -->
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <!-- 启动不做任何预览窗口动画，避免"闪一下"的加载感 -->
+        <item name="android:windowDisablePreview">true</item>
+        <!-- 界面之间的进退场：短距离横移 + 轻微纵深（见 res/anim/nav_*.xml） -->
+        <item name="android:windowAnimationStyle">@style/AppWindowAnim</item>
+    </style>
+
+    <!-- 深色主题 -->
+    <style name="AppTheme.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/m3d_primary</item>
+        <item name="android:colorPrimaryDark">@color/m3d_surface</item>
+        <item name="android:colorAccent">@color/m3d_primary</item>
+        <item name="android:windowBackground">@drawable/bg_app_dark</item>
+        <item name="android:statusBarColor">@color/m3d_surface</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@style/AppWindowAnim</item>
+    </style>
+
+    <!--
+      纯转交用的壳：不管画什么，只负责把用户送到首页的设置层。
+      无障碍服务在系统设置里的入口需要一个可导出的 Activity，就是它。
+      windowNoDisplay=true 让它不创建窗口，转交过程不会闪一下白板。
+    -->
+    <style name="AppTheme.Light.Shell" parent="AppTheme.Light">
+        <item name="android:windowNoDisplay">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="AppTheme.Dark.Shell" parent="AppTheme.Dark">
+        <item name="android:windowNoDisplay">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <!--
+      界面进退场。四条分别对应：
+        activityOpenEnter  = 新界面进场（首页 → 设置）
+        activityOpenExit   = 旧界面退到后面（让出纵深）
+        activityCloseEnter = 返回时旧界面回到原位
+        activityCloseExit  = 返回时当前界面退出
+
+      以前这里是 @null，切页是一刀切的硬切。改成短距离横移后，方向感（进 / 退）
+      和层级感（谁在上面）都能看出来，但位移只有 14% / 6% / 20%，
+      不像整屏滑动那样拖时间。
+    -->
+    <style name="AppWindowAnim">
+        <item name="android:activityOpenEnterAnimation">@anim/nav_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/nav_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/nav_back_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/nav_back_out</item>
+    </style>
+
+    <!--
+      弹窗动画。系统给 Dialog 默认就有一个从中间放大的动画，但那套是 Material 的
+      老实现（0.8 倍起），在现在的界面里显得弹得很夸张。这里换成 0.94 起、200ms，
+      和界面切换的节奏对上：都在 200~300ms 这一档。
+    -->
+    <style name="MotionDialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_out</item>
+    </style>
+
+    <!--
+      透明跳板主题：给桌面小组件的 QuickJumpActivity 用。
+      不带任何界面、没有窗口动画，点完立刻 finish，用户看不到"闪一下"。
+    -->
+    <style name="AppTheme.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@style/AppWindowAnim</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <!--
+      首页入口行：整行一个 M3 列表项（18dp 圆角白卡 + 1dp 描边 + 水波纹），
+      左边 40dp 图标磁贴，中间入口名称，右边一枚细 chevron。
+      背景与文字色在 EntryButton.setUiStyle() 里按深浅色设置，XML 只给骨架。
+    -->
+    <style name="EntryRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- 分段按钮 / 风格胶囊：选中态在代码里用背景与字色切换 -->
+    <!-- 首页三个次操作按钮、分段选择器的每一项：底色由代码画，自己透明 -->
+    <style name="UiStyleActionItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">@color/m3_on_surface_variant</item>
+        <item name="android:textSize">@dimen/ts_caption</item>
+    </style>
+
+    <style name="UiStyleChip">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_style_chip</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">@color/m3_on_surface</item>
+        <item name="android:textSize">@dimen/ts_body</item>
+    </style>
+    <!-- 设置页的分隔线：M3 outline-variant，1dp -->
+    <style name="SettingDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/m3_outline_variant</item>
+    </style>
+
+</resources>

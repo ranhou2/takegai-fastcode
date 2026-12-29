@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mochi ionicons 8.1.0: scan-outline -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:pathData="M336 448h56a56 56 0 0 0 56 -56v-56M448 176v-56a56 56 0 0 0 -56 -56h-56M176 448h-56a56 56 0 0 1 -56 -56v-56M64 176v-56a56 56 0 0 1 56 -56h56"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="32.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

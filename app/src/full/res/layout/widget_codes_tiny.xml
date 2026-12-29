@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  单行取件码组件（2×1）：最近一条待取的码，字大、点一下复制。
+  注意 widget_row_0 会被基类在没有数据时整体 GONE，所以标题和空状态必须放在它外面，
+  否则空数据时连标题一起消失（只剩一个孤零零的复制按钮）。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_tiny_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:id="@+id/widget_codes_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/widget_codes_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/widget_codes_title"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="@dimen/ts_label"
+            android:lineHeight="@dimen/ts_line_label" />
+        <TextView
+            android:id="@+id/widget_codes_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_micro"
+            android:lineHeight="@dimen/ts_line_micro" />
+    </LinearLayout>
+
+    <!-- 有数据时显示这一行：码值 + 复制 -->
+    <LinearLayout
+        android:id="@+id/widget_row_0"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/widget_code_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/m3_on_surface"
+                android:textSize="@dimen/ts_section"
+                android:lineHeight="@dimen/ts_line_section"
+                android:letterSpacing="0.03"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/widget_meta_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/m3_on_surface_variant"
+                android:textSize="@dimen/ts_micro"
+                android:lineHeight="@dimen/ts_line_micro" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/widget_take_0"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_widget_copy"
+            android:paddingStart="11dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="11dp"
+            android:paddingBottom="6dp"
+            android:text="@string/widget_codes_take"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption" />
+    </LinearLayout>
+
+    <!-- 没有数据时显示，独立于 row 之外 -->
+    <TextView
+        android:id="@+id/widget_codes_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:text="@string/widget_codes_empty"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_label"
+        android:lineHeight="@dimen/ts_line_label"
+        android:visibility="gone" />
+
+</LinearLayout>

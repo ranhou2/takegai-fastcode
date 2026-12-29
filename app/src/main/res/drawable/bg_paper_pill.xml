@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 次按钮 / 弱操作：M3 primary-container 药丸 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/m3_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_pill" />
+            <solid android:color="@color/m3_primary_container" />
+        </shape>
+    </item>
+</ripple>

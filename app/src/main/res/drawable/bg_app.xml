@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页面底色：M3 surface。真正的背景在 UiSkin.root() 里按风格给，这里只负责窗口第一帧 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/m3_surface" />
+</shape>

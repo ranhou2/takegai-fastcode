@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  取件快码
+  只做一件事：把用户送到「取件身份码 / 待取快递」页面。
+
+  说明：
+    * 精简版不申请任何普通权限（无网络、无存储、无定位、无读取手机号/短信）。
+    * 标准版 / 专业版只额外申请 INTERNET：默认离线识别不用网络；只有用户主动切到
+      「AI 识别」并填了自己的接口后，才会在点识别时把当前截图发到那个接口。
+    * 唯一声明的 uses-permission 是 moe.shizuku.manager.permission.API_V23：
+      它是 Shizuku 的「调用凭证」，只有 Shizuku 自己能授予，用户在 Shizuku 里点同意才算数。
+      不装 Shizuku、不给权限时，这一条等于不存在。
+    * 「读屏取码」有三条路，随时可切：
+      无障碍服务（用户在系统设置里手动开启）、Shizuku（上面那条权限）、Root（su）。
+      三者都只在用户点「读这一屏」时读一次当前屏幕；默认离线识别，不联网、不上传，
+      切到 AI 识别时只把当次截图发到用户自己填写的接口。
+    * queries 里只声明要跳转的目标 App 与 scheme，用于判断"装没装"、能否吃下深链。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:allowBackup="false"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:fullBackupContent="false"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:supportsRtl="true"
+    android:theme="@style/AppTheme.Light">
+    <queries>
+        <!-- 只声明要跳转的目标 App，用于判断"装没装" -->
+        <package android:name="com.cainiao.wireless" />
+        <package android:name="com.taobao.taobao" />
+        <package android:name="com.xunmeng.pinduoduo" />
+        <package android:name="com.jingdong.app.mall" />
+        <package android:name="com.ss.android.ugc.aweme" />
+        <package android:name="com.ss.android.ugc.aweme.lite" />
+        <package android:name="com.smile.gifmaker" />
+        <package android:name="com.kuaishou.nebula" />
+        <package android:name="com.shizhuang.duapp" />
+        <package android:name="me.ele" />
+        <package android:name="com.sankuai.meituan" />
+        <package android:name="com.tencent.mm" />
+
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="cainiao" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="taobao" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tbopen" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="pinduoduo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="openjd" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="openapp.jdmobile" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="snssdk1128" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="snssdk2329" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="kwai" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="ksnebula" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="dewuapp" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="eleme" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="imeituan" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="weixin" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <!-- 短信自动监听的前台服务需要；这不是短信权限，读短信仍走 Shizuku shell -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- 读屏服务的前台常驻通知：Android 14 起前台服务必须声明类型，
+         无障碍服务是 system-bound service，用 specialUse + 下面 service 里的 property 说明用途 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- 电池优化白名单：用户点「去加入」时拉起系统的「不优化」对话框 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- 版本推送：下载新 APK 后交给系统安装器，需要「安装未知应用」资格 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Android 13+ 不声明这条，前台服务的常驻通知会被系统静默丢掉：
+         服务照跑，但用户看不到「正在监听」，也没法从通知点回 App -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 实时接收：短信到达时由系统把 SMS_RECEIVED 直接送进来，不再轮询。
+         有 root / Shizuku 时由 App 自己 pm grant 打开，用户不用手动点授权；
+         拿不到就自动退回定时查收件箱，功能不降级。不联网、不上传。 -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+
+    <!-- 重启后把监听接回来；没有它要手动打开一次 App 才恢复 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/AppTheme.Light">
+
+        <!-- 主界面：没有 LAUNCHER，入口由下面的 activity-alias 提供（用于换图标） -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|touchscreen"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="stateAlwaysHidden">
+        </activity>
+
+        <!-- 桌面图标三套样式：任意时刻只有一个 enabled=true -->
+        <activity-alias
+            android:name=".LauncherDefault"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".LauncherBlue"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_blue"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".LauncherDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_dark"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- 取件码排序页：桌面组件点码值区进来，长按拖动改顺序（RemoteViews 自身不支持长按） -->
+        <activity
+            android:name=".SortActivity"
+            android:exported="false"
+            android:label="@string/sort_title"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- 设置页：只有「深色模式」与「应用图标」两项 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- 取件码页：接受别处分享过来的纯文本（短信、聊天记录），认码后存本机。
+             exported=true 只为了能出现在系统分享面板里；不接收文件、不接收图片。 -->
+        <activity
+            android:name=".CodesActivity"
+            android:exported="true"
+            android:label="@string/codes_title"
+            android:parentActivityName=".MainActivity"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- 取件码小组件：桌面上直接显示最近几条待取的码，点一下复制。
+              和入口组件一样由系统 APPWIDGET_UPDATE 驱动，另外自己收 COPY / REFRESH 广播 -->
+        <receiver
+            android:name=".widget.CodesWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_codes">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.takegai.fastcode.widget.COPY" />
+                <action android:name="com.takegai.fastcode.widget.REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_codes" />
+        </receiver>
+        <!-- 单行取件码组件（2×1）。复制 / 刷新广播由 CodesWidgetProvider 统一收，
+             这里只接系统的 APPWIDGET_UPDATE，避免一次点击复制三遍 -->
+        <receiver
+            android:name=".widget.TinyCodesWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tiny">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_tiny" />
+        </receiver>
+        <!-- 大取件码组件（4×3，最多六行） -->
+        <receiver
+            android:name=".widget.BigCodesWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_big">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_big" />
+        </receiver>
+        <!-- 横版取件码组件（4×2，最多四行）：副标题与码值同一行 -->
+        <receiver
+            android:name=".widget.MidCodesWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_codes_mid">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_codes_mid" />
+        </receiver>
+        <!-- 20 格取件码大组件：两列十行、只显示码值、顺序跟随用户自定义排序。
+             点格子标记已取，同样收 COPY / REFRESH 广播 -->
+        <receiver
+            android:name=".widget.GridCodesWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_grid">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.takegai.fastcode.widget.COPY" />
+                <action android:name="com.takegai.fastcode.widget.REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_grid" />
+        </receiver>
+        <!-- 桌面小组件：APPWIDGET_UPDATE 由系统服务发出，因此必须 exported=true；
+             该广播只携带组件 id，没有任何用户数据，也没有后续动作 -->
+        <receiver
+            android:name=".widget.SmallWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_small" />
+        </receiver>
+
+        <!-- 大组件：4×2，最多八个入口 -->
+        <receiver
+            android:name=".widget.LargeWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_large" />
+        </receiver>
+
+        <!-- 1×1 跳转组件：一个入口 -->
+        <receiver
+            android:name=".widget.EntryOneWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_entry_one">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_entry_one" />
+        </receiver>
+
+        <!-- 1×2 跳转组件：两个入口并排 -->
+        <receiver
+            android:name=".widget.EntryTwoWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_entry_two">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_entry_two" />
+        </receiver>
+
+        <!-- 5×1 跳转组件：五个入口一排 -->
+        <receiver
+            android:name=".widget.EntryFiveWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_entry_five">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_entry_five" />
+        </receiver>
+
+        <!-- 小组件点击跳板：透明无界面，跳完立即 finish -->
+        <activity
+            android:name=".QuickJumpActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/AppTheme.Transparent" />
+
+        <!-- 短信自动监听：Shizuku / Root shell 增量查短信，前台服务 -->
+        <service
+            android:name=".screen.SmsWatchService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- 实时接收通道：系统把 SMS_RECEIVED 送进来，来一条处理一条。
+             receiver 上的 permission 是要求「发送方」持有 BROADCAST_SMS（只有系统有），
+             这样第三方应用没法伪造一条取件短信往这里灌。 -->
+        <receiver
+            android:name=".screen.SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- LSPosed 短信桥：模块从系统电话数据库截到新短信后显式广播进来。
+             模块跑在 system 的电话 provider 进程里，用不了签名权限，
+             所以用固定 token 校验；精简版在代码里直接忽略。 -->
+        <receiver
+            android:name=".SmsBridgeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.takegai.fastcode.SMS_BRIDGE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 开机 / 覆盖安装后把监听接回来 -->
+        <receiver
+            android:name=".screen.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 读屏取码：无障碍服务。
+             只在用户点「读这一屏」时读取当前窗口文字，不监听窗口变化、不常驻采集。
+             系统会把绑定权限收走（BIND_ACCESSIBILITY_SERVICE），第三方应用无法直接调用。
+             服务连上时自己挂一条前台常驻通知（见 ScreenKeepAlive），降低被回收的概率 -->
+        <service
+            android:name=".screen.HarvestService"
+            android:exported="true"
+            android:foregroundServiceType="specialUse"
+            android:label="@string/screen_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_harvest" />
+            <!-- Android 14 要求 specialUse 的前台服务说明具体用途；
+                 常量全名是 android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE，少写 android.app. 会被清单合并加前缀 -->
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the user-enabled screen reading accessibility service alive" />
+        </service>
+
+        <!-- 读屏服务自检：AlarmManager 每 15 分钟触发一次，检查无障碍授权是否还在。
+             静态注册，进程被系统清掉后也能被拉起，发一条「已断开」提醒 -->
+        <receiver
+            android:name=".screen.KeepAliveReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.takegai.fastcode.SCREEN_CHECK" />
+            </intent-filter>
+        </receiver>
+
+
+
+
+        <!-- 自检广播：把「三条路现在各能不能用」打进 logcat，排查时一条命令就看清楚。
+             只写日志，不返回数据、不改设置 -->
+        <receiver
+            android:name=".screen.ProbeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.takegai.fastcode.PROBE" />
+                    <action android:name="com.takegai.fastcode.OCR_FILE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 版本推送：PackageInstaller 的安装结果回到这里 -->
+        <receiver
+            android:name=".update.UpdateInstallReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.takegai.fastcode.update.INSTALL_RESULT" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

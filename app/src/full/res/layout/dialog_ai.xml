@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AI 识别接口设置：OpenAI 兼容的视觉模型。
+  三项都填了才算配置完成；截图只在用户点识别时发送。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_card"
+    android:orientation="vertical"
+    android:paddingStart="22dp"
+    android:paddingTop="22dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/dlg_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ai_dialog_title"
+        android:textColor="@color/m3_on_surface"
+        android:textSize="@dimen/ts_section"
+        android:lineHeight="@dimen/ts_line_section"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dlg_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/ai_dialog_sub"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_caption"
+        android:lineHeight="@dimen/ts_line_caption" />
+
+    <EditText
+        android:id="@+id/ai_base_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_input_field"
+        android:hint="@string/ai_base_hint"
+        android:inputType="textUri"
+        android:lineHeight="@dimen/ts_line_body"
+        android:maxLines="2"
+        android:padding="14dp"
+        android:textColor="@color/m3_on_surface"
+        android:textColorHint="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_body" />
+
+    <EditText
+        android:id="@+id/ai_key_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_input_field"
+        android:hint="@string/ai_key_hint"
+        android:inputType="textPassword"
+        android:lineHeight="@dimen/ts_line_body"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/m3_on_surface"
+        android:textColorHint="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_body" />
+
+    <EditText
+        android:id="@+id/ai_model_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_input_field"
+        android:hint="@string/ai_model_hint"
+        android:inputType="text"
+        android:lineHeight="@dimen/ts_line_body"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/m3_on_surface"
+        android:textColorHint="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_body" />
+
+    <TextView
+        android:id="@+id/ai_test_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/ai_test_hint"
+        android:textColor="@color/m3_on_surface_variant"
+        android:textSize="@dimen/ts_caption"
+        android:lineHeight="@dimen/ts_line_caption" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/dlg_test"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_add_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="@string/ai_test"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/dlg_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_add_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="@string/codes_cancel"
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body" />
+
+        <TextView
+            android:id="@+id/dlg_save"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_paper_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:text="@string/codes_save"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

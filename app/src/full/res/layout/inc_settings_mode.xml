@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 取屏方式页：三选一 + 读屏取码开关 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_screen"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="18dp"
+    android:orientation="vertical"
+    android:paddingStart="4dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="10dp">
+
+            <!-- 取屏方式：无障碍 / Shizuku / Root 三选一，点一行就切 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/mode_title"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:tag="secondary"
+                    android:text="@string/mode_desc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/row_mode_accessibility"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_mode_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_mode_icon"
+                    android:gravity="center"
+                    android:tag="accent"
+                    android:text="@string/mode_icon_accessibility"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/mode_accessibility"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/mode_accessibility_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/mode_accessibility_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/mode_not_ready"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/row_mode_shizuku"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_mode_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_mode_icon"
+                    android:gravity="center"
+                    android:tag="accent"
+                    android:text="@string/mode_icon_shizuku"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/mode_shizuku"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/mode_shizuku_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/mode_shizuku_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/mode_not_ready"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/row_mode_root"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_mode_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_mode_icon"
+                    android:gravity="center"
+                    android:tag="accent"
+                    android:text="@string/mode_icon_root"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/mode_root"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/mode_root_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/mode_root_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/mode_not_ready"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+            <View
+                style="@style/SettingDivider"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="12dp" />
+
+            <!-- 读屏取码：打开后屏幕上出现「读这一屏」小按钮，点一次识别一次 -->
+            <LinearLayout
+                android:id="@+id/row_screen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/setting_screen"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/setting_screen_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/screen_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/screen_state_off"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+
+            <View
+                style="@style/SettingDivider"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="12dp" />
+
+            <!-- 服务保活：前台常驻之外，把系统里三个关键入口直接摆出来 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="primary"
+                    android:text="@string/keepalive_screen_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:tag="secondary"
+                    android:text="@string/keepalive_screen_desc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+            </LinearLayout>
+
+            <!-- 服务状态：断开时点这一行直接去系统无障碍设置 -->
+            <LinearLayout
+                android:id="@+id/row_screen_live"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/screen_live_title"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/screen_live_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/screen_live_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/screen_live_off"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+
+            <View
+                style="@style/SettingDivider"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp" />
+
+            <!-- 电池优化白名单：一键拉起系统的「不优化」对话框 -->
+            <LinearLayout
+                android:id="@+id/row_battery_opt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/battery_opt_title"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/battery_opt_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/battery_opt_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/battery_opt_off"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+
+            <View
+                style="@style/SettingDivider"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp" />
+
+            <!-- 厂商自启动管理：按机型跳转，找不到就退应用详情页 -->
+            <LinearLayout
+                android:id="@+id/row_oem_autostart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/autostart_title"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/autostart_desc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/autostart_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/autostart_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/autostart_action"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+
+            <!-- Android 13+ 侧载应用开不了无障碍时，先要允许「受限设置」 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="12dp"
+                android:tag="secondary"
+                android:text="@string/restricted_setting_note"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="@dimen/ts_footnote"
+                android:lineHeight="@dimen/ts_line_footnote" />
+
+            <View
+                style="@style/SettingDivider"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="12dp" />
+
+            <!-- 识别方式：默认离线；切到 AI 后走用户自己填的 OpenAI 兼容视觉接口 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="primary"
+                    android:text="@string/ocr_engine_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="@dimen/ts_title"
+                    android:lineHeight="@dimen/ts_line_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:tag="secondary"
+                    android:text="@string/ocr_engine_desc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="@dimen/ts_footnote"
+                    android:lineHeight="@dimen/ts_line_footnote" />
+
+                <com.takegai.fastcode.widget.LiquidSegmented
+                    android:id="@+id/seg_ocr_engine"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="10dp"
+                    android:padding="4dp">
+
+                    <TextView
+                        android:id="@+id/ocr_offline"
+                        style="@style/UiStyleChip"
+                        android:background="@null"
+                        android:text="@string/ocr_engine_offline" />
+
+                    <TextView
+                        android:id="@+id/ocr_ai"
+                        style="@style/UiStyleChip"
+                        android:background="@null"
+                        android:text="@string/ocr_engine_ai" />
+                </com.takegai.fastcode.widget.LiquidSegmented>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/row_ai_config"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="primary"
+                        android:text="@string/ai_config_title"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="@dimen/ts_title"
+                        android:lineHeight="@dimen/ts_line_title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:tag="secondary"
+                        android:text="@string/ai_config_desc"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="@dimen/ts_footnote"
+                        android:lineHeight="@dimen/ts_line_footnote" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/ai_config_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_state_badge"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:tag="accent"
+                    android:text="@string/ai_config_unset"
+                    android:textColor="@color/m3_primary"
+                    android:textSize="@dimen/ts_caption"
+                    android:lineHeight="@dimen/ts_line_caption" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:tag="secondary"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/ocr_engine_ai_note"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="@dimen/ts_footnote"
+                android:lineHeight="@dimen/ts_line_footnote" />
+
+</LinearLayout>

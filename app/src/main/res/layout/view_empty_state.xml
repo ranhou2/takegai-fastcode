@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  共享空态（Material 3）：图标 + 标题 + 说明 三段结构。
+
+  首页「取件码」空态、首页「我的入口」空态、取件码页空态三处 include 复用，
+  根 id 由 include 处覆盖（codes_empty / tv_empty）。
+
+  背景与文字颜色都在代码里设（M3.emptyCard + M3.color）：
+  本应用不走 values-night，深浅色切换靠 applySkin 重刷，
+  写死 @color 到 XML 会在深色下不跟随。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="20dp">
+
+    <ImageView
+        android:id="@+id/empty_icon"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter" />
+
+    <TextView
+        android:id="@+id/empty_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textSize="@dimen/ts_title"
+        android:lineHeight="@dimen/ts_line_title"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/empty_sub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:maxWidth="300dp"
+        android:textSize="@dimen/ts_body"
+        android:lineHeight="@dimen/ts_line_body" />
+</LinearLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 20 格取件码大组件：两列十行，4×4，只显示码值，顺序跟随用户自定义排序 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_desc_grid"
+    android:initialLayout="@layout/widget_codes_grid"
+    android:minWidth="280dp"
+    android:minHeight="580dp"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="12"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

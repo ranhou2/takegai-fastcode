@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主操作按钮：M3 Filled Button，primary 实心 + 胶囊形 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_pillLarge" />
+            <solid android:color="@color/m3_primary" />
+        </shape>
+    </item>
+</ripple>

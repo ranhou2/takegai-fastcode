@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  本页已并入 inc_settings_sms.xml（短信取码聚合页）。
+  保留空文件只为避免资源 id（card_sms_days / card_sms_interval）重复定义，
+  不再被任何布局 include。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" />

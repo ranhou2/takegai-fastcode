@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 精简版：只保留「我的入口」快捷跳转。包名 com.takegai.fastcode.lite -->
+<resources>
+    <string name="app_name">取件快码-精简版</string>
+    <string name="flavor_tier">精简版</string>
+    <string name="home_subtitle">点一下，直达，走人</string>
+    <string name="settings_subtitle">外观、入口，一张名片</string>
+    <string name="about_summary">一个小工具：点一下直达对应页面，扫完就走。无广告、不联网、不要权限，配置只存在本机。</string>
+
+    <!-- 精简版 Compose 界面（LiteActivity）专用 -->
+    <string name="lite_empty_title">还没有显示的入口</string>
+    <string name="lite_empty_sub">点右上角的「+」把入口加回来</string>
+    <string name="lite_empty_action">选择入口</string>
+    <string name="lite_icon_section">桌面图标</string>
+    <string name="lite_columns_section">每行个数</string>
+    <string name="lite_dark_section">深色模式</string>
+    <string name="lite_dialog_cancel">取消</string>
+    <string name="lite_saved_done">已保存</string>
+    <string name="lite_add_desc">管理入口</string>
+</resources>

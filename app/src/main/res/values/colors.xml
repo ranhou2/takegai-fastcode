@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      颜色真值只有一处：tools/m3_tokens.json。
+      跑 tools/gen_tokens.py 生成 colors_generated.xml（29 个角色 × 明/暗两套），
+      业务代码一律 M3.color(...) 或 @color/m3_xxx，不要在本文件新增语义色。
+
+      这里只剩一类「令牌表达不了」的例外：
+
+      桌面小组件 —— RemoteViews 跑在 launcher 进程，深浅由用户选的背景色决定，
+      不跟系统主题走。下面给的是浅色系兜底值，深色由 Java 端
+      M3.color(darkBg, ...) 在 setTextColorIfPresent 时覆盖。
+
+      曾经并存的 76 个旧语义色（brand_accent / ink_primary / text_light_primary
+      / mint_* / glass_* / paper_* / dark_* 等）已全部清空：能对上角色的一律改引用令牌，
+      对不上的随引用点一起删掉。历史版本见 git 记录。
+    -->
+    <color name="widget_bg_fill">#F7F9FE</color>
+    <color name="widget_bg_stroke">#40AEC6FF</color>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  1×1 跳转组件：只放一个入口。
+  显示哪个 = 首页「+」里排在最前面的那个，顺序改了组件跟着变（见 WidgetEntries）。
+  一格只有七十来 dp，图标收到 30dp、名字允许折两行，长名字不至于只剩半截。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="3dp">
+
+    <LinearLayout
+        android:id="@+id/c0"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/w0"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/w0_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="2"
+            android:paddingStart="1dp"
+            android:paddingEnd="1dp"
+            android:textColor="@color/m3_on_surface"
+            android:textSize="@dimen/ts_micro"
+            android:lineHeight="@dimen/ts_line_micro" />
+    </LinearLayout>
+</LinearLayout>

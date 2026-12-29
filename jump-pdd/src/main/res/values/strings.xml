@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 桌面图标下面显示的名字 -->
+    <string name="app_name">拼多多取件码</string>
+
+    <!-- 深链没被接住、只能打开拼多多首页时 -->
+    <string name="guide_open_in_app">已打开拼多多，请在首页进入取件码</string>
+
+    <!-- 没装拼多多，用浏览器打开网页版时 -->
+    <string name="guide_web_fallback">没装拼多多，已用浏览器打开网页版取件码</string>
+
+    <!-- 全部失败 -->
+    <string name="toast_fail">暂时打不开拼多多取件码</string>
+</resources>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  首次进入的强制阅读页（5 秒倒计时），由 MainActivity 叠加在首页之上。
+  只读一遍就消失，不进最近任务、不常驻。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#99000000"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:id="@+id/splash_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="26dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="22dp">
+
+        <TextView
+            android:id="@+id/splash_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.02"
+            android:text="@string/splash_title"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="@dimen/ts_headline"
+            android:lineHeight="@dimen/ts_line_headline"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/splash_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/splash_body"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="@color/m3_outline_variant" />
+
+        <TextView
+            android:id="@+id/splash_kucan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/splash_kucan"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption" />
+
+        <TextView
+            android:id="@+id/splash_author"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/splash_author"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption" />
+
+        <TextView
+            android:id="@+id/splash_tip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/splash_tip"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption" />
+
+        <TextView
+            android:id="@+id/splash_disclaimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:tag="secondary"
+            android:text="@string/splash_disclaimer"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="@dimen/ts_footnote"
+            android:lineHeight="@dimen/ts_line_footnote" />
+
+        <TextView
+            android:id="@+id/splash_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="start"
+            android:text="@string/splash_wait_first"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="@dimen/ts_caption"
+            android:lineHeight="@dimen/ts_line_caption" />
+
+        <TextView
+            android:id="@+id/splash_btn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:letterSpacing="0.04"
+            android:text="@string/splash_ok"
+            android:textColor="@color/m3_primary"
+            android:textSize="@dimen/ts_body"
+            android:lineHeight="@dimen/ts_line_body"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
