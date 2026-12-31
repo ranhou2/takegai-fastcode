@@ -99,19 +99,22 @@ public final class JumpManager {
     /**
      * 淘宝菜鸟驿站：手淘里「菜鸟驿站」频道首页（我的站点：包裹查询、代取、收货密令、身份码）。
      *
-     * <p>第一条是手淘分享出来的短链，只由 {@code com.taobao.browser.BrowserActivity}
-     * 接住，最终落在 themis 小程序的 1100333 驿站首页；后面几条是同一页的直连兜底。
+     * <p>第一条是从当前生效的驿站页反推出来的直达链接：手淘用 TMSActivity 接住
+     * {@code taobao://pages-fast.m.taobao.com/...} 并带上 {@code forceThemis=true}，
+     * 落到 themis 小程序的 1100333 驿站首页。早先用的手淘分享短链
+     * （{@code taobao://m.tb.cn/h.jpKC6YH}）已失效，会停在「二维码已失效」页，
+     * 因此删掉，只留这条直连与后面的兜底。
      * 与 {@link #APP_URIS_TAOBAO_PENDING}（我的订单 · 待收货）是两个不同页面，别混。</p>
      */
     private static final String[] APP_URIS_TAOBAO_CAINIAO = {
-            "taobao://m.tb.cn/h.jpKC6YH",
+            "taobao://pages-fast.m.taobao.com/wow/z/uniapp/1100333/last-mile-fe/m-end-school-tab/home?x-ssr=true&ssr=true&forceThemis=true&skeleton=true&source=ST_HOME_ICON&subSource=HOME_ICON",
             "taobao://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Funiapp%2F1100333%2Flast-mile-fe%2Fm-end-school-tab%2Fhome%3Fx-ssr%3Dtrue%26source%3DST_HOME_ICON",
             "tbopen://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Funiapp%2F1100333%2Flast-mile-fe%2Fm-end-school-tab%2Fhome%3Fx-ssr%3Dtrue%26source%3DST_HOME_ICON",
             "cainiao://desktop/package"
     };
-    /** 淘宝菜鸟驿站的网页兜底：同一条手淘短链，浏览器里落到同一张驿站页 */
+    /** 淘宝菜鸟驿站的网页兜底：同一条驿站页直链，浏览器里也能落到驿站页 */
     private static final String WEB_TAOBAO_CAINIAO =
-            "https://m.tb.cn/h.jpKC6YH";
+            "https://pages-fast.m.taobao.com/wow/z/uniapp/1100333/last-mile-fe/m-end-school-tab/home?x-ssr=true&ssr=true&forceThemis=true&skeleton=true&source=ST_HOME_ICON&subSource=HOME_ICON";
 
     /** 拼多多身份码：多多驿站取件码页（tab=ID_CODE），参数逐级退化 */
     private static final String[] APP_URIS_PDD_CODE = {
