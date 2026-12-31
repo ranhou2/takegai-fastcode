@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 精简版：只保留「我的入口」快捷跳转。包名 com.takegai.fastcode.lite -->
 <resources>
-    <string name="app_name">取件快码-精简版</string>
+    <string name="app_name">取件快码</string>
     <string name="flavor_tier">精简版</string>
     <string name="home_subtitle">点一下，直达，走人</string>
     <string name="settings_subtitle">外观、入口，一张名片</string>

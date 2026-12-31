@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 标准版：精简版 + 取件码 + 识别屏幕。包名 com.takegai.fastcode.standard -->
 <resources>
-    <string name="app_name">取件快码-标准版</string>
+    <string name="app_name">取件快码</string>
     <string name="flavor_tier">标准版</string>
     <!-- 标准版没有驿站地址簿，设置页副标题不能提「驿站」 -->
     <string name="settings_subtitle">外观、取码、读屏，一张名片</string>
