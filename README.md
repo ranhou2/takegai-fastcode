@@ -19,13 +19,13 @@
 
 | 档位 | 安装包 | 大小 |
 |---|---|---|
-| 专业版 | [takegai-pro-v3.7.11.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.7.11/takegai-pro-v3.7.11.apk) | 23.1MB |
-| 标准版 | [takegai-standard-v3.7.11.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.7.11/takegai-standard-v3.7.11.apk) | 23.1MB |
-| 精简版 | [takegai-lite-v3.7.11.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.7.11/takegai-lite-v3.7.11.apk) | 2.6MB |
+| 专业版 | [takegai-pro-v3.8.0.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.8.0/takegai-pro-v3.8.0.apk) | 23.1MB |
+| 标准版 | [takegai-standard-v3.8.0.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.8.0/takegai-standard-v3.8.0.apk) | 23.1MB |
+| 精简版 | [takegai-lite-v3.8.0.apk](https://github.com/ranhou2/takegai-fastcode/releases/download/v3.8.0/takegai-lite-v3.8.0.apk) | 2.6MB |
 
 - 支持 Android 6.0+（arm64）；三档包名不同，可同时安装
 - 与旧版本同签名，可直接覆盖安装
-- 本仓库源码中的个人链接 / 赞赏码为占位符；Releases 中的安装包是正式构建
+- 源码与安装包均为 v3.8.0 正式版本（含淘宝菜鸟驿站跳转修复）
 
 ## 三个档位
 
@@ -134,27 +134,19 @@ Windows 下可直接双击 `build.bat`（需先设置 `JAVA_HOME`），或复制
 
 精简版界面依赖 `io.github.feice11:mochi-compose` 与 `mochi-icons`（Maven Central）。
 
-## 发布前需要替换的占位
+## 版本信息
 
-仓库里作者的个人信息已全部替换为占位符，编译前 / 发布前请按需改回自己的：
-
-| 位置 | 内容 |
-|---|---|
-| `app/src/main/java/com/takegai/fastcode/SettingsPanel.java` | `GROUP_URL` / `COOLAPK_URL` / `GITHUB_URL` |
-| `app/src/lite/java/com/takegai/fastcode/LiteSettings.kt` | `GROUP_URL` / `COOLAPK_URL` / `GITHUB_URL` |
-| `app/src/main/java/com/takegai/fastcode/update/UpdateAgent.java` | `META_URL`（version.json 直链）/ `PAN_URL`（备用下载页） |
-| `app/src/main/res/drawable-nodpi/reward_qr.png`、`reward_alipay.jpg` | 赞赏码占位图，替换成自己的收款码 |
-| `app/src/main/res/values/strings.xml` | `splash_author`、`about_author_value` 等作者署名文案 |
-
-`version.json` 示例：
+- 当前版本：`versionCode 384` / `versionName 3.8.0`
+- 仓库包含完整源码、资源、模型、`libs/`、发布签名 `keystore/takegai-debug.jks` 以及 `app/build.gradle` 中的签名配置，可直接编译出与 Releases 同签名的安装包
+- 更新检查用的 `version.json` 示例：
 
 ```json
 {
-  "versionCode": 377,
-  "versionName": "3.7.11",
-  "apkUrl": "https://github.com/<owner>/<repo>/releases/download/v3.7.11/takegai-pro-v3.7.11.apk",
+  "versionCode": 384,
+  "versionName": "3.8.0",
+  "apkUrl": "https://github.com/ranhou2/takegai-fastcode/releases/download/v3.8.0/takegai-pro-v3.8.0.apk",
   "sha256": "<apk 的 sha256>",
-  "changelog": ["更新说明"],
+  "changelog": ["修复淘宝菜鸟驿站入口跳转"],
   "force": false
 }
 ```

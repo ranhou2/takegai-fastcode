@@ -58,10 +58,14 @@ import ui.feice.mochi.navigation.MochiNavigator
 import ui.feice.mochi.theme.MochiTheme
 import com.takegai.fastcode.update.UpdateAgent
 
-// 以下几项是作者的个人链接占位，发布前请替换成你自己的地址
-private const val GROUP_URL = "https://example.com/your-qq-group"
-private const val COOLAPK_URL = "https://example.com/your-coolapk"
-private const val GITHUB_URL = "https://example.com/your-github"
+private const val GROUP_URL =
+    "https://qun.qq.com/universal-share/share?ac=1" +
+        "&authKey=mQTq2Q8mdtLuhywN3rsDvKgMRQDe1NryGw0fz5OTokkheVGvnT02HE2g3pRSwR72" +
+        "&busi_data=eyJncm91cENvZGUiOiIxMDAxMzAwNzAzIiwidG9rZW4iOiJsb1pUR0E5NjIzTGlqeUdtdlk5cmFJWG1NeERleDY4NkZ0VzhlVFVJZ1gxVTJlUE8yb09GY1grMm5SRGR0YkEzIiwidWluIjoiMTM3MDE2MjMxMiJ9" +
+        "&data=ciSEBNYgjszXRviel35C6HeTbJ-gM_st2YJCgwtdr-iSLB31yrrZVulY7lFWfy3lD6nOKoswSunNnCRH4vYYUQ" +
+        "&svctype=4&tempid=h5_group_info"
+private const val COOLAPK_URL = "https://www.coolapk.com/u/27888540"
+private const val GITHUB_URL = "https://github.com/ranhou2"
 
 internal fun liteOpenUrl(context: Context, url: String, toast: MochiToastState) {
     try {

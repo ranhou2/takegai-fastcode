@@ -54,14 +54,14 @@ import java.security.MessageDigest;
  */
 public final class UpdateAgent {
 
-    /** 版本信息地址：发布前替换成你自己的 version.json 直链（例如 GitHub Releases / 对象存储） */
-    private static final String META_URL = "https://example.com/takegai/version.json";
+    private static final String META_URL =
+            "https://takegai-update.oss-cn-hangzhou.aliyuncs.com/version.json";
 
     private static final int CONNECT_TIMEOUT = 5000;
     private static final int READ_TIMEOUT = 8000;
     private static final String APK_NAME = "takegai-update.apk";
-    /** 备用下载地址：版本文件里可用 "panUrl" 覆盖，请替换成你自己的下载页 */
-    private static final String PAN_URL = "https://example.com/takegai/download";
+    /** 网盘备用下载：版本文件里可用 "panUrl" 覆盖 */
+    private static final String PAN_URL = "https://pan.quark.cn/s/8c0e97144607";
     /** logcat 过滤：adb logcat -s FastCodeUpdate */
     private static final String TAG = "FastCodeUpdate";
 

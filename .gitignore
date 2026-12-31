@@ -9,12 +9,6 @@ captures/
 .externalNativeBuild/
 .cxx/
 
-# 签名与私钥：绝不上传到仓库
-keystore/
-keystore.properties
-*.jks
-*.keystore
-
 # 构建产物
 dist/
 *.apk

@@ -38,11 +38,16 @@ public class SettingsPanel {
     private final View root;
 
     /** QQ 群邀请链接（取件快码交流群），点一下用系统浏览器 / QQ 打开 */
-    private static final String GROUP_URL = "https://example.com/your-qq-group";
+    private static final String GROUP_URL =
+            "https://qun.qq.com/universal-share/share?ac=1"
+                    + "&authKey=mQTq2Q8mdtLuhywN3rsDvKgMRQDe1NryGw0fz5OTokkheVGvnT02HE2g3pRSwR72"
+                    + "&busi_data=eyJncm91cENvZGUiOiIxMDAxMzAwNzAzIiwidG9rZW4iOiJsb1pUR0E5NjIzTGlqeUdtdlk5cmFJWG1NeERleDY4NkZ0VzhlVFVJZ1gxVTJlUE8yb09GY1grMm5SRGR0YkEzIiwidWluIjoiMTM3MDE2MjMxMiJ9"
+                    + "&data=ciSEBNYgjszXRviel35C6HeTbJ-gM_st2YJCgwtdr-iSLB31yrrZVulY7lFWfy3lD6nOKoswSunNnCRH4vYYUQ"
+                    + "&svctype=4&tempid=h5_group_info";
 
-    /** 作者主页：请替换成你自己的酷安 / GitHub 主页 */
-    private static final String COOLAPK_URL = "https://example.com/your-coolapk";
-    private static final String GITHUB_URL = "https://example.com/your-github";
+    /** 作者主页：酷安个人页与 GitHub 主页 */
+    private static final String COOLAPK_URL = "https://www.coolapk.com/u/27888540";
+    private static final String GITHUB_URL = "https://github.com/ranhou2";
 
     private static final int[] ICON_VIEW_IDS = {
             R.id.icon_style_0,

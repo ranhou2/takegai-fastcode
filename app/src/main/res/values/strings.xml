@@ -105,7 +105,7 @@
     <string name="splash_title">使用前请先读一遍</string>
     <string name="splash_body">一屏卡片——身份码和查件入口，点一下直达对应页面，扫完就走。\n\n没有开屏，没有广告，没有信息流，不登录、不注册。默认离线识别，不联网、不上传，也读不到你的手机号、位置和物流信息；只有你主动切到「AI 识别」并填了自己的接口后，才会把点识别时的截图发到那个接口。</string>
     <string name="splash_kucan">本作品目前仅上传在酷安，其他平台都是二传，请认准来源。</string>
-    <string name="splash_author">作者：你的名字</string>
+    <string name="splash_author">作者：酷安 @然后啊然后</string>
     <string name="splash_tip">如果觉得好用，可以在主界面右上角「设置」里的赞赏码打赏作者。</string>
     <string name="splash_wait_first">本页只在第一次打开时出现，之后不再弹出。读完这几行即可继续</string>
     <string name="splash_wait">本页只在第一次打开时出现，之后不再弹出。%1$d 秒后可继续</string>
@@ -165,7 +165,7 @@
     <string name="about_version">版本 %1$s</string>
     <string name="about_summary">一个小工具：点一下，出码，走人。无广告，默认离线不联网，配置只存在本机。</string>
     <string name="about_author_label">作者</string>
-    <string name="about_author_value">你的名字</string>
+    <string name="about_author_value">酷安 @然后啊然后</string>
     <string name="about_update_label">检查更新</string>
     <string name="about_update_desc">点一下检查有没有新版本</string>
     <string name="update_checking">正在检查更新…</string>

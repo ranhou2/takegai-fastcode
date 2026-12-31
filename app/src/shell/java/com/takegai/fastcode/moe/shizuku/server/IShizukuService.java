@@ -1,6 +1,6 @@
 /*
  * This file is auto-generated.  DO NOT MODIFY.
- * Using: aidl.exe（Shizuku 官方 AIDL 接口，由 AIDL 生成）
+ * Using: C:\\Users\\Lenovo\\Documents\\deepseek-harness\\default-workspace\\_android-sdk\\build-tools\\35.0.1\\aidl.exe -I_build\\shizuku\\aidlsrc -p_android-sdk\\platforms\\android-34\\framework.aidl -o_build\\shizuku\\aidlgen _build\\shizuku\\aidlsrc\\moe\\shizuku\\server\\IShizukuService.aidl
  */
 package moe.shizuku.server;
 public interface IShizukuService extends android.os.IInterface

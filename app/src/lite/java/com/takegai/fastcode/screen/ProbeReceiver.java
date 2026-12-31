@@ -139,6 +139,16 @@ public class ProbeReceiver extends BroadcastReceiver {
             }
         }
 
+        // 直接触发一次入口跳转：--ei jump_entry 2（2 = TAOBAO_CAINIAO，按 Entry.ordinal）
+        if (intent.hasExtra("jump_entry")) {
+            int ord = intent.getIntExtra("jump_entry", -1);
+            com.takegai.fastcode.JumpManager.Entry[] all = com.takegai.fastcode.JumpManager.Entry.values();
+            if (ord >= 0 && ord < all.length) {
+                com.takegai.fastcode.JumpManager.jump(context, all[ord]);
+                android.util.Log.i(TAG, "probe: jump_entry " + all[ord]);
+            }
+        }
+
         // 远程按一次返回键（input keyevent 被 ROM 拦了时用这条）
         if (intent.getBooleanExtra("back", false)) {
             if (home != null) {

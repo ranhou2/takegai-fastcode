@@ -16,8 +16,8 @@ android {
         targetSdk 34       // Android 14
         // 三档共用同一套代码与同一版本号：versionCode 只跟发版次数走，
         // 档位差异由 productFlavors + FlavorConfig 控制，不各涨各的。
-        versionCode 377
-        versionName '3.7.11'
+        versionCode 384
+        versionName '3.8.0'
     }
 
     // 档位判断要读 BuildConfig.FLAVOR；AGP 8 默认关掉了 buildConfig，这里显式打开
@@ -87,34 +87,25 @@ android {
         }
     }
 
-    // 发布签名：在项目根目录放一份 keystore.properties（已在 .gitignore 里），
-    // 写 storeFile / storePassword / keyAlias / keyPassword 四项即可；
-    // 没有配置时退回本机 debug 签名，方便直接编译体验（正式发布请换成自己的 keystore）。
-    def keystorePropsFile = rootProject.file('keystore.properties')
-    def hasReleaseKeystore = keystorePropsFile.exists()
-    def keystoreProps = new Properties()
-    if (hasReleaseKeystore) {
-        keystorePropsFile.withInputStream { keystoreProps.load(it) }
-    }
+    // 覆盖安装必须同签名：这个 keystore 就是前几版一直用的那把 debug key，
+    // 放进项目里，换机器 / 重装系统后照样能直升，不会因为签名不同逼用户卸载重来。
     signingConfigs {
         takegai {
-            if (hasReleaseKeystore) {
-                storeFile rootProject.file(keystoreProps['storeFile'])
-                storePassword keystoreProps['storePassword']
-                keyAlias keystoreProps['keyAlias']
-                keyPassword keystoreProps['keyPassword']
-            }
+            storeFile file('../keystore/takegai-debug.jks')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
         }
     }
 
     buildTypes {
         debug {
-            signingConfig hasReleaseKeystore ? signingConfigs.takegai : signingConfigs.debug
+            signingConfig signingConfigs.takegai
         }
         release {
             // 交付给用户的是 release：debuggable=false，Android 15+ 才不会弹
             // 「可调试应用 / 16KB 对齐」那个吓人的系统对话框。
-            signingConfig hasReleaseKeystore ? signingConfigs.takegai : signingConfigs.debug
+            signingConfig signingConfigs.takegai
             // 开 R8：只裁掉没被引用的代码/成员，不裁资源（Widget 用
             // getIdentifier 动态找资源名，shrinkResources 有误删风险）。
             // 反射入口已在 proguard-rules.pro 里显式 keep。
